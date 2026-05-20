@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Maestra IA · Saludsa · Proyecto Brasil</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0D1B3E;
+      --navy-light: #1A2F5A;
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --green: #16A34A;
+      --red: #DC2626;
+      --orange: #EA580C;
+      --blue-accent: #2563EB;
+      --white: #FFFFFF;
+      --gray-light: #F8F9FA;
+      --gray: #6B7280;
+      --border: #E5E7EB;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #F0F4F8;
+      color: var(--navy);
+      line-height: 1.7;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      background: rgba(13,27,62,0.95);
+      backdrop-filter: blur(12px);
+      padding: 0 2rem;
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+    }
+    .nav-brand {
+      font-size: 1rem; font-weight: 800; color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+    .nav-brand span { color: var(--white); font-weight: 300; }
+    .nav-links {
+      display: flex; gap: 1.5rem; list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.75); text-decoration: none;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-badge {
+      background: var(--gold); color: var(--navy);
+      font-size: 0.65rem; font-weight: 800; padding: 0.2rem 0.6rem;
+      border-radius: 999px; letter-spacing: 0.05em;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 50%, #0A3D6B 100%);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      padding: 6rem 2rem 4rem;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+                  radial-gradient(ellipse at 70% 30%, rgba(37,99,235,0.08) 0%, transparent 60%);
+    }
+    .particles {
+      position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+    }
+    .particle {
+      position: absolute; border-radius: 50%;
+      background: rgba(201,168,76,0.15);
+      animation: float linear infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 900px; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.4);
+      padding: 0.4rem 1rem; border-radius: 999px;
+      color: var(--gold-light); font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2rem;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title .gold { color: var(--gold); }
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: rgba(255,255,255,0.75);
+      max-width: 680px; margin: 0 auto 2.5rem;
+      font-weight: 300;
+    }
+    .hero-meta {
+      display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+    }
+    .hero-meta-item {
+      text-align: center;
+    }
+    .hero-meta-item .num {
+      font-size: 1.8rem; font-weight: 800; color: var(--gold);
+      display: block;
+    }
+    .hero-meta-item .label {
+      font-size: 0.7rem; color: rgba(255,255,255,0.6);
+      text-transform: uppercase; letter-spacing: 0.1em;
+    }
+
+    /* ─── SECTIONS ─── */
+    .section {
+      padding: 5rem 2rem;
+      max-width: 1100px; margin: 0 auto;
+    }
+
+    .section-full {
+      padding: 5rem 2rem;
+    }
+
+    .section-header {
+      text-align: center; margin-bottom: 3.5rem;
+    }
+    .section-eyebrow {
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .section-subtitle {
+      font-size: 1rem; color: var(--gray);
+      margin-top: 0.75rem; max-width: 650px; margin-left: auto; margin-right: auto;
+    }
+
+    /* ─── PARALLAX BANNER ─── */
+    .parallax-banner {
+      position: relative; min-height: 220px;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .parallax-banner.navy {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    }
+    .parallax-banner.gold {
+      background: linear-gradient(135deg, #7C5A1A 0%, #B8860B 50%, var(--gold) 100%);
+    }
+    .parallax-banner.dark {
+      background: linear-gradient(135deg, #0A0F1E 0%, var(--navy) 100%);
+    }
+    .parallax-content {
+      position: relative; z-index: 1; padding: 3rem 2rem;
+      max-width: 800px;
+    }
+    .parallax-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      color: var(--white); line-height: 1.4;
+      margin-bottom: 1rem;
+    }
+    .parallax-quote .highlight { color: var(--gold); }
+    .parallax-sub { color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+
+    /* ─── GRID ─── */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+
+    /* ─── CARDS ─── */
+    .card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: 0 4px 20px rgba(13,27,62,0.08);
+      border: 1px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(13,27,62,0.14);
+    }
+    .card-icon {
+      font-size: 2rem; margin-bottom: 1rem;
+    }
+    .card-title {
+      font-size: 1rem; font-weight: 700; color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .card-text {
+      font-size: 0.85rem; color: var(--gray); line-height: 1.6;
+    }
+    .card.gold-accent { border-left: 4px solid var(--gold); }
+    .card.green-accent { border-left: 4px solid var(--green); }
+    .card.red-accent { border-left: 4px solid var(--red); }
+    .card.navy-accent { border-left: 4px solid var(--navy); }
+
+    /* ─── DO / DON'T ─── */
+    .do-dont-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+    }
+    @media (max-width: 768px) { .do-dont-grid { grid-template-columns: 1fr; } }
+
+    .do-card {
+      background: #F0FDF4;
+      border: 2px solid #86EFAC;
+      border-radius: 16px; padding: 1.75rem;
+    }
+    .dont-card {
+      background: #FEF2F2;
+      border: 2px solid #FCA5A5;
+      border-radius: 16px; padding: 1.75rem;
+    }
+    .do-card h3 {
+      font-size: 1.1rem; font-weight: 800; color: #166534;
+      margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .dont-card h3 {
+      font-size: 1.1rem; font-weight: 800; color: #991B1B;
+      margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .do-item, .dont-item {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      margin-bottom: 1rem; font-size: 0.85rem;
+    }
+    .do-item { color: #166534; }
+    .dont-item { color: #991B1B; }
+    .do-item .icon, .dont-item .icon {
+      font-size: 1rem; flex-shrink: 0; margin-top: 0.1rem;
+    }
+    .do-item .text, .dont-item .text {
+      line-height: 1.55;
+    }
+    .do-item .text strong, .dont-item .text strong {
+      display: block; font-weight: 700; margin-bottom: 0.1rem;
+    }
+
+    /* ─── CHECKLIST ─── */
+    .checklist {
+      background: var(--white);
+      border-radius: 16px; padding: 2rem;
+      box-shadow: 0 4px 20px rgba(13,27,62,0.08);
+      border: 1px solid var(--border);
+    }
+    .checklist-title {
+      font-size: 1.1rem; font-weight: 800; color: var(--navy);
+      margin-bottom: 1.5rem; padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--gold);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      padding: 0.6rem 0; border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-box {
+      width: 20px; height: 20px; border: 2px solid var(--border);
+      border-radius: 4px; flex-shrink: 0; margin-top: 0.1rem;
+    }
+    .check-label { line-height: 1.5; }
+    .check-label strong { color: var(--navy); display: block; font-weight: 600; }
+    .check-label span { color: var(--gray); font-size: 0.8rem; }
+    .check-tag {
+      font-size: 0.65rem; font-weight: 700; padding: 0.15rem 0.5rem;
+      border-radius: 999px; letter-spacing: 0.05em; margin-left: auto;
+      flex-shrink: 0; white-space: nowrap; align-self: flex-start;
+    }
+    .tag-critical { background: #FEE2E2; color: #991B1B; }
+    .tag-high { background: #FEF3C7; color: #92400E; }
+    .tag-medium { background: #EFF6FF; color: #1E40AF; }
+    .tag-low { background: #F0FDF4; color: #166534; }
+
+    /* ─── WORKFLOW ─── */
+    .workflow-step {
+      display: flex; gap: 1.5rem; margin-bottom: 1.5rem;
+      align-items: flex-start;
+    }
+    .step-num {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--navy); color: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; font-weight: 800; flex-shrink: 0;
+      border: 2px solid var(--gold);
+    }
+    .step-content {
+      flex: 1;
+      background: var(--white);
+      border-radius: 12px; padding: 1.25rem 1.5rem;
+      box-shadow: 0 2px 12px rgba(13,27,62,0.07);
+      border: 1px solid var(--border);
+    }
+    .step-title {
+      font-size: 0.95rem; font-weight: 700; color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+    .step-desc { font-size: 0.82rem; color: var(--gray); margin-bottom: 0.6rem; }
+    .step-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .step-tag {
+      font-size: 0.65rem; font-weight: 700; padding: 0.2rem 0.6rem;
+      border-radius: 999px; background: #EFF6FF; color: #1E40AF;
+    }
+    .step-tag.gold { background: #FEFCE8; color: #92400E; }
+    .step-tag.green { background: #F0FDF4; color: #166534; }
+    .step-tag.red { background: #FEF2F2; color: #991B1B; }
+
+    /* ─── TABLE ─── */
+    .table-wrap { overflow-x: auto; border-radius: 12px; box-shadow: 0 4px 20px rgba(13,27,62,0.08); }
+    table {
+      width: 100%; border-collapse: collapse;
+      background: var(--white);
+    }
+    th {
+      background: var(--navy); color: var(--gold);
+      padding: 0.85rem 1rem; font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; text-align: left;
+    }
+    td {
+      padding: 0.85rem 1rem; font-size: 0.82rem;
+      border-bottom: 1px solid var(--border);
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: var(--gray-light); }
+
+    /* ─── ALERT BOX ─── */
+    .alert {
+      border-radius: 12px; padding: 1.25rem 1.5rem;
+      display: flex; gap: 1rem; align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+    .alert.critical { background: #FEF2F2; border: 1px solid #FCA5A5; }
+    .alert.warning { background: #FFFBEB; border: 1px solid #FCD34D; }
+    .alert.info { background: #EFF6FF; border: 1px solid #BFDBFE; }
+    .alert.success { background: #F0FDF4; border: 1px solid #86EFAC; }
+    .alert-icon { font-size: 1.3rem; flex-shrink: 0; }
+    .alert-text { font-size: 0.85rem; }
+    .alert-text strong { font-weight: 700; display: block; margin-bottom: 0.25rem; }
+
+    /* ─── ROLE BADGE ─── */
+    .roles-grid { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .role-badge {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.25rem;
+      flex: 1 1 220px;
+    }
+    .role-badge .role-name {
+      font-size: 0.85rem; font-weight: 800; color: var(--navy); margin-bottom: 0.25rem;
+    }
+    .role-badge .role-team {
+      font-size: 0.7rem; color: var(--gold); font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem;
+    }
+    .role-badge .role-tasks {
+      font-size: 0.78rem; color: var(--gray);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.6);
+      text-align: center; padding: 2.5rem 1rem;
+      font-size: 0.8rem;
+    }
+    footer strong { color: var(--gold); }
+
+    /* ─── REVEAL ANIMATION ─── */
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1; transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-meta { gap: 1rem; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    /* ─── SECTION BG ─── */
+    .bg-white { background: var(--white); }
+    .bg-gray { background: var(--gray-light); }
+    .bg-navy { background: var(--navy); }
+    .section-inner { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+  </style>
+</head>
+<body>
+
+<!-- PARTICLES -->
+<script>
+  function createParticles() {
+    const c = document.querySelector('.particles');
+    if (!c) return;
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 8 + 3;
+      p.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;animation-duration:${Math.random()*20+12}s;animation-delay:${Math.random()*10}s;`;
+      c.appendChild(p);
+    }
+  }
+  document.addEventListener('DOMContentLoaded', createParticles);
+</script>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">SALUDSA <span>· Guía Maestra IA</span></div>
+  <ul class="nav-links">
+    <li><a href="#flujo">Flujo</a></li>
+    <li><a href="#controles">Controles</a></li>
+    <li><a href="#dodont">Do/Don't</a></li>
+    <li><a href="#checklist">Checklist</a></li>
+    <li><a href="#roles">Roles</a></li>
+  </ul>
+  <span class="nav-badge">v1.0 · 2026</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="particles"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">🛡️ Seguridad Digital × Proyecto Brasil · Saludsa</div>
+    <h1 class="hero-title">
+      Guía Maestra para<br />
+      <span class="gold">Implementación Segura</span><br />
+      de Agentes IA
+    </h1>
+    <p class="hero-subtitle">
+      Flujo de trabajo, controles de seguridad, do's & don'ts y checklist completo
+      para desplegar el Agente Conversacional en Saludsa — conforme a la Guía de
+      Mejores Prácticas de Seguridad Digital (Sep 2025).
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><span class="num">9</span><span class="label">Secciones críticas</span></div>
+      <div class="hero-meta-item"><span class="num">7</span><span class="label">Capas de seguridad</span></div>
+      <div class="hero-meta-item"><span class="num">60+</span><span class="label">Controles aplicados</span></div>
+      <div class="hero-meta-item"><span class="num">3</span><span class="label">Marcos regulatorios</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARALLAX 1 -->
+<div class="parallax-banner navy">
+  <div class="parallax-content">
+    <p class="parallax-quote">
+      "La seguridad no es una capa que se agrega al final.<br />
+      <span class="highlight">Es la arquitectura desde el día uno.</span>"
+    </p>
+    <p class="parallax-sub">Principio rector del Proyecto Brasil · Saludsa 2026</p>
+  </div>
+</div>
+
+<!-- SECCIÓN 1: CONTEXTO -->
+<section class="section-full bg-gray">
+  <div class="section-inner">
+    <div class="section reveal">
+      <div class="section-header">
+        <div class="section-eyebrow">01 · Contexto del Proyecto</div>
+        <h2 class="section-title">¿Qué estamos desplegando?</h2>
+        <p class="section-subtitle">El Agente Brasil es un sistema de IA conversacional para asesores comerciales de Saludsa. Comprende 5 capas tecnológicas y 4 agentes IA en pipeline.</p>
+      </div>
+
+      <div class="grid-3 reveal">
+        <div class="card gold-accent">
+          <div class="card-icon">🎛️</div>
+          <div class="card-title">Capa de Orquestación</div>
+          <div class="card-text">OpenClaw (sesión agéntica), n8n (flujos automáticos), LangGraph (pipeline de decisiones). Operan <strong>exclusivamente sobre datos tokenizados</strong>. Sin acceso a PII cruda.</div>
+        </div>
+        <div class="card gold-accent">
+          <div class="card-icon">🧠</div>
+          <div class="card-title">Modelos de IA</div>
+          <div class="card-text">Claude Anthropic (agente principal, contrato Enterprise, zero-retention), Whisper self-hosted (STT), Perplexity AI (solo fuentes públicas). Max 4,000 tokens/llamada.</div>
+        </div>
+        <div class="card gold-accent">
+          <div class="card-icon">☁️</div>
+          <div class="card-title">Infraestructura</div>
+          <div class="card-text">AWS EC2/ECS, Docker (contenedores aislados), RDS, S3 cifrado, CloudTrail (logs inmutables). GitHub Copilot <em>solo en entorno dev</em> — sin acceso a producción.</div>
+        </div>
+      </div>
+
+      <div class="alert warning reveal" style="margin-top:2rem">
+        <span class="alert-icon">⚠️</span>
+        <div class="alert-text">
+          <strong>Nota de Marco Regulatorio</strong>
+          La guía de Seguridad Digital hace referencia a Azure como entorno cloud preferido. El Proyecto Brasil corre en <strong>AWS</strong>. Los principios de seguridad son equivalentes — se mapean los controles Azure → AWS en esta guía. Cualquier diferencia debe ser validada con el equipo de Seguridad Digital antes del despliegue.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 2: FLUJO DE TRABAJO -->
+<section id="flujo" class="section-full bg-white">
+  <div class="section-inner">
+    <div class="section reveal">
+      <div class="section-header">
+        <div class="section-eyebrow">02 · Flujo de Trabajo</div>
+        <h2 class="section-title">De la idea al despliegue seguro</h2>
+        <p class="section-subtitle">12 pasos secuenciales. Ninguno es opcional. El equipo de Seguridad Digital debe aprobar los hitos en negrita antes de avanzar.</p>
+      </div>
+
+      <!-- FASE 1 -->
+      <div style="margin-bottom:2rem" class="reveal">
+        <div style="font-size:0.7rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;padding-left:60px">FASE 1 — DISEÑO Y APROBACIÓN</div>
+
+        <div class="workflow-step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Clasificación y mapeo de datos</div>
+            <div class="step-desc">Catalogar todos los datos que el sistema tocará: cédulas, historiales médicos, datos financieros, texto de conversación, audio de asesores. Clasificar en Público / Confidencial / Restringido según política SD.</div>
+            <div class="step-tags">
+              <span class="step-tag red">🔒 Crítico</span>
+              <span class="step-tag">Responsable: Dev Lead + DPO</span>
+              <span class="step-tag">Output: Data Map aprobado</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="workflow-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Evaluación de Impacto de Privacidad (DPIA)</div>
+            <div class="step-desc">Documento formal de análisis de riesgo para datos sensibles. Obligatorio por LOPDP cuando se procesan datos de salud. Debe incluir flujo de tokenización, proveedores de IA (DPAs), retención y eliminación.</div>
+            <div class="step-tags">
+              <span class="step-tag red">🔒 Crítico</span>
+              <span class="step-tag">Firma: Seguridad Digital + Legal</span>
+              <span class="step-tag gold">⛔ Gate 1: Sin esto no hay desarrollo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="workflow-step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Arquitectura de seguridad documentada</div>
+            <div class="step-desc">Diagrama de flujo de datos con zonas de confianza, puntos de tokenización, endpoints de API, perímetros de red. Incluir roles IAM mínimos por componente (OpenClaw, n8n, LangGraph, Claude, Whisper, Perplexity).</div>
+            <div class="step-tags">
+              <span class="step-tag red">Alta prioridad</span>
+              <span class="step-tag">Revisión: Seguridad Digital</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="workflow-step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-title">Firma de DPAs con todos los proveedores IA</div>
+            <div class="step-desc">Anthropic (Claude), OpenAI (Whisper), Perplexity. Verificar que incluyan: zero-training sobre datos de Saludsa, retención cero o mínima, derecho a eliminación, auditoría bajo demanda. Guardar copias en repositorio legal.</div>
+            <div class="step-tags">
+              <span class="step-tag red">🔒 Crítico</span>
+              <span class="step-tag">Responsable: Legal + Procurement</span>
+              <span class="step-tag gold">⛔ Gate 2: Sin DPAs no hay integración</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FASE 2 -->
+      <div style="margin-bottom:2rem" class="reveal">
+        <div style="font-size:0.7rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;padding-left:60px">FASE 2 — DESARROLLO SEGURO (DevSecOps)</div>
+
+        <div class="workflow-step">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <div class="step-title">Configuración de infraestructura segura (AWS)</div>
+            <div class="step-desc">Implementar: WAF perimetral, MFA obligatorio para todos los accesos humanos, IAM con least privilege por servicio, S3 con cifrado AES-256 + server-side encryption, CloudTrail activo con retención 1 año, VPC con subnets privadas.</div>
+            <div class="step-tags">
+              <span class="step-tag red">Alta prioridad</span>
+              <span class="step-tag green">AWS: CloudTrail, IAM, WAF, S3, VPC</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="workflow-step">
+          <div class="step-num">6</div>
+          <div class="step-content">
+            <div class="step-title">Implementar capa de tokenización (Capa 5)</div>
+            <div class="step-desc">Desarrollar el módulo de tokenización PII antes de cualquier integración con IA. Reglas: cédulas → tokens únicos por sesión, datos médicos → nunca salen del perímetro, audio → procesado localmente con Whisper self-hosted, eliminado en 5 min. Tests unitarios y de integración obligatorios.</div>
+            <div class="step-tags">
+              <span class="step-tag red">🔒 Crítico</span>
+              <span class="step-tag green">Test coverage ≥ 90%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="workflow-step">
+          <div class="step-num">7</div>
+          <div class="step-content">
+            <div class="step-title">Desarrollo de agentes con Security by Design</div>
+            <div class="step-desc">Código bajo principios: validación de entrada/salida en cada agente, sin credenciales hardcoded (usar AWS Secrets Manager), manejo seguro de errores (sin stack traces expuestos), logs estructurados con evento + actor + timestamp + resultado. TTL de sesión: 30 min max.</div>
+            <div class="step-tags">
+              <span class="step-tag">SAST en CI/CD</span>
+              <span class="step-tag">Secrets Manager</span>
+              <span class="step-tag green">Code review obligatorio</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="workflow-step">
+          <div class="step-num">8</div>
+          <div class="step-content">
+            <div class="step-title">Pruebas de seguridad (SAST + DAST + Pentesting)</div>
+            <div class="step-desc">SAST: análisis estático de código en cada PR. DAST: pruebas dinámicas en ambiente de staging. Pentesting: prueba de penetración por equipo de Seguridad Digital antes de producción. Vulnerabilidades Críticas y Altas: resolución obligatoria antes de ir a prod.</div>
+            <div class="step-tags">
+              <span class="step-tag red">⛔ Gate 3: Pentesting aprobado</span>
+              <span class="step-tag">Seguridad Digital</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FASE 3 -->
+      <div class="reveal">
+        <div style="font-size:0.7rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;padding-left:60px">FASE 3 — DESPLIEGUE Y GOBERNANZA</div>
+
+        <div class="workflow-step">
+          <div class="step-num">9</div>
+          <div class="step-content">
+            <div class="step-title">Despliegue en ambiente de staging</div>
+            <div class="step-desc">Despliegue completo en ambiente aislado con datos sintéticos (no datos reales de clientes). Ejecutar simulación de flujo completo: activación asesor → captura voz → tokenización → pipeline IA → cotización → aprobación humana. Validar logs en CloudTrail.</div>
+            <div class="step-tags">
+              <span class="step-tag gold">Sin datos reales</span>
+              <span class="step-tag green">Smoke tests completos</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="workflow-step">
+          <div class="step-num">10</div>
+          <div class="step-content">
+            <div class="step-title">Revisión final de Seguridad Digital + firma de liberación</div>
+            <div class="step-desc">Presentar al equipo de Seguridad Digital: arquitectura final, resultados de pentesting, logs de staging, checklist de controles. Tiempo estándar de evaluación: 5–15 días hábiles (críticidad alta). Obtener firma de liberación a producción.</div>
+            <div class="step-tags">
+              <span class="step-tag red">⛔ Gate 4: Firma Seguridad Digital</span>
+              <span class="step-tag">15 días hábiles máx</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="workflow-step">
+          <div class="step-num">11</div>
+          <div class="step-content">
+            <div class="step-title">Despliegue en producción (piloto controlado)</div>
+            <div class="step-desc">Rollout gradual: 3–5 asesores piloto primera semana. Monitoreo activo de logs, alertas de anomalías, consumo de tokens IA. Activar límites automáticos de gasto. Dashboard de consumo por asesor. Human-in-the-loop para aprobación de cotizaciones obligatorio en fase piloto.</div>
+            <div class="step-tags">
+              <span class="step-tag green">Rollout gradual</span>
+              <span class="step-tag">Alertas activas</span>
+              <span class="step-tag gold">Human in the loop</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="workflow-step">
+          <div class="step-num">12</div>
+          <div class="step-content">
+            <div class="step-title">Gobernanza continua y revisión periódica</div>
+            <div class="step-desc">Revisión mensual de logs y anomalías. Rotación de secretos/credenciales según tabla de Seguridad Digital (API keys IA: 90 días). Evaluación anual de modelo IA para drift y sesgos. Informe trimestral a Seguridad Digital. Plan de respuesta a incidentes documentado y probado.</div>
+            <div class="step-tags">
+              <span class="step-tag">Rotación 90 días</span>
+              <span class="step-tag green">Evaluación anual modelo</span>
+              <span class="step-tag">IR Plan activo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARALLAX 2 -->
+<div class="parallax-banner gold">
+  <div class="parallax-content">
+    <p class="parallax-quote">
+      "Los datos de salud de los afiliados son <span class="highlight" style="color:var(--navy)">sagrados.</span><br />
+      Nunca salen del perímetro. Sin excepciones."
+    </p>
+    <p class="parallax-sub" style="color:rgba(0,0,0,0.6)">Principio de privacidad · Proyecto Brasil</p>
+  </div>
+</div>
+
+<!-- SECCIÓN 3: CONTROLES CLAVE -->
+<section id="controles" class="section-full bg-gray">
+  <div class="section-inner">
+    <div class="section reveal">
+      <div class="section-header">
+        <div class="section-eyebrow">03 · Controles de Seguridad Aplicados</div>
+        <h2 class="section-title">Los controles que importan para este proyecto</h2>
+        <p class="section-subtitle">Mapeados directamente desde la Guía de Mejores Prácticas de Seguridad Digital (Sep 2025), adaptados al stack del Proyecto Brasil.</p>
+      </div>
+
+      <!-- INFORMACIÓN SENSIBLE -->
+      <h3 style="font-size:1rem;font-weight:800;color:var(--navy);margin-bottom:1rem;padding-top:0.5rem" class="reveal">4.1 · Información Sensible y Datos PII</h3>
+      <div class="grid-3 reveal">
+        <div class="card navy-accent">
+          <div class="card-icon">🔐</div>
+          <div class="card-title">Clasificación de 3 niveles</div>
+          <div class="card-text"><strong>Público:</strong> nombre, empresa, cargo.<br/><strong>Confidencial:</strong> texto de conversación tokenizado.<br/><strong>Restringido:</strong> cédula, historia médica, datos financieros exactos. Ningún agente IA toca nivel Restringido.</div>
+        </div>
+        <div class="card navy-accent">
+          <div class="card-icon">🎭</div>
+          <div class="card-title">Tokenización obligatoria</div>
+          <div class="card-text">Toda PII es reemplazada por tokens antes de llegar a OpenClaw, n8n, LangGraph o cualquier modelo IA. El mapa token↔PII vive solo dentro del perímetro de Saludsa, cifrado con AES-256.</div>
+        </div>
+        <div class="card navy-accent">
+          <div class="card-icon">⏳</div>
+          <div class="card-title">Retención mínima</div>
+          <div class="card-text">Audio de asesor: eliminado en 5 min post-procesado.<br/>Contexto de sesión (OpenClaw): TTL 30 min.<br/>Logs de auditoría: 1 año (inmutables).<br/>Datos de conversación: según política de retención aprobada.</div>
+        </div>
+      </div>
+
+      <!-- AUTENTICACIÓN -->
+      <h3 style="font-size:1rem;font-weight:800;color:var(--navy);margin:2rem 0 1rem;padding-top:0.5rem" class="reveal">4.5–4.6 · Autenticación y MFA</h3>
+      <div class="grid-2 reveal">
+        <div class="card green-accent">
+          <div class="card-icon">🔑</div>
+          <div class="card-title">MFA obligatorio para todos los humanos</div>
+          <div class="card-text">Sin excepción: asesores, administradores, devs, Vibramente. Preferido: TOTP (Google Authenticator). Alternativa: llave física U2F para admins. Bloqueo tras 5 intentos fallidos. Sesiones con timeout configurable.</div>
+        </div>
+        <div class="card green-accent">
+          <div class="card-icon">🤖</div>
+          <div class="card-title">Service accounts para agentes IA</div>
+          <div class="card-text">Cada orquestador y agente tiene su propia service account con permisos mínimos (least privilege). OpenClaw: solo lectura a CRM tokenizado. n8n: solo APIs internas autorizadas. LangGraph: solo contexto efímero de sesión.</div>
+        </div>
+      </div>
+
+      <!-- APIs -->
+      <h3 style="font-size:1rem;font-weight:800;color:var(--navy);margin:2rem 0 1rem;padding-top:0.5rem" class="reveal">6 · Seguridad en APIs y Microservicios</h3>
+      <div class="grid-3 reveal">
+        <div class="card gold-accent">
+          <div class="card-icon">🔒</div>
+          <div class="card-title">TLS 1.2+ obligatorio</div>
+          <div class="card-text">Toda comunicación entre componentes usa TLS 1.2 mínimo. Certificados válidos (no self-signed en producción). Certificate pinning en cliente móvil si aplica.</div>
+        </div>
+        <div class="card gold-accent">
+          <div class="card-icon">🚧</div>
+          <div class="card-title">API Gateway como filtro de salida</div>
+          <div class="card-text">Todas las llamadas a modelos IA pasan por el API Gateway. El gateway inspecciona payload para bloquear PII (cédulas, datos médicos). Allowlist de endpoints externos. Rate limiting activo.</div>
+        </div>
+        <div class="card gold-accent">
+          <div class="card-icon">🗝️</div>
+          <div class="card-title">Gestión de secretos centralizada</div>
+          <div class="card-text">AWS Secrets Manager para todas las API keys (Claude, Perplexity, DB). Rotación automática según tabla SD: API keys IA cada 90 días, DB credentials cada 30 días. Sin credenciales en código o variables de entorno en texto plano.</div>
+        </div>
+      </div>
+
+      <!-- IA ESPECÍFICO -->
+      <h3 style="font-size:1rem;font-weight:800;color:var(--navy);margin:2rem 0 1rem;padding-top:0.5rem" class="reveal">9 · Controles Específicos para IA (Sección más crítica)</h3>
+
+      <div class="alert critical reveal">
+        <span class="alert-icon">🚨</span>
+        <div class="alert-text">
+          <strong>Sección 9 — Uso e Implementación Segura de IA</strong>
+          Esta sección fue añadida en la versión 3 (Sep 2025) específicamente para proyectos como el Brasil. Es la sección más relevante para nuestro stack. Todos los puntos aplican.
+        </div>
+      </div>
+
+      <div class="grid-2 reveal">
+        <div class="card red-accent">
+          <div class="card-icon">🧬</div>
+          <div class="card-title">AI Secure SDLC (Ciclo de Vida del Modelo)</div>
+          <div class="card-text">
+            <ul style="padding-left:1rem;font-size:0.82rem;color:var(--gray);line-height:1.8">
+              <li>Diseño: evaluación de riesgo antes de seleccionar modelo</li>
+              <li>Desarrollo: pruebas de adversarial inputs y prompt injection</li>
+              <li>Despliegue: sandbox aislado, validación de outputs</li>
+              <li>Operación: monitoreo de drift, sesgos, anomalías</li>
+              <li>Retiro: eliminación segura de modelos y datos de entrenamiento</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card red-accent">
+          <div class="card-icon">🎯</div>
+          <div class="card-title">Protección contra ataques específicos de IA</div>
+          <div class="card-text">
+            <ul style="padding-left:1rem;font-size:0.82rem;color:var(--gray);line-height:1.8">
+              <li><strong>Prompt Injection:</strong> validar y sanitizar toda entrada al modelo</li>
+              <li><strong>Data Poisoning:</strong> datasets de entrenamiento auditados</li>
+              <li><strong>Model Extraction:</strong> rate limiting + monitoring de consultas masivas</li>
+              <li><strong>Jailbreaking:</strong> system prompts hardened, outputs filtrados</li>
+              <li><strong>Hallucinations:</strong> human review en cotizaciones antes de envío</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOGS -->
+      <h3 style="font-size:1rem;font-weight:800;color:var(--navy);margin:2rem 0 1rem;padding-top:0.5rem" class="reveal">5 · Auditoría y Logs</h3>
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr>
+              <th>Evento</th>
+              <th>Nivel</th>
+              <th>Retención</th>
+              <th>Sistema</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Activación de flujo por asesor</td><td>🟡 Alto</td><td>1 año</td><td>CloudTrail + App Log</td></tr>
+            <tr><td>Llamada a modelo IA (Claude, Perplexity)</td><td>🟡 Alto</td><td>1 año</td><td>API Gateway Log</td></tr>
+            <tr><td>Intento de acceso no autorizado</td><td>🔴 Crítico</td><td>3 años</td><td>WAF + CloudTrail</td></tr>
+            <tr><td>Tokenización de datos PII</td><td>🔴 Crítico</td><td>3 años</td><td>Tokenization Service Log</td></tr>
+            <tr><td>Aprobación/rechazo de cotización</td><td>🟡 Alto</td><td>1 año</td><td>App Log</td></tr>
+            <tr><td>Eliminación de audio (5 min TTL)</td><td>🟢 Medio</td><td>6 meses</td><td>Whisper Service Log</td></tr>
+            <tr><td>Rotación de credenciales</td><td>🟡 Alto</td><td>1 año</td><td>Secrets Manager Log</td></tr>
+            <tr><td>Anomalía en consumo de tokens IA</td><td>🔴 Crítico</td><td>1 año</td><td>Alerting + CloudWatch</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARALLAX 3 -->
+<div class="parallax-banner dark">
+  <div class="parallax-content">
+    <p class="parallax-quote">
+      "<span class="highlight">Si Seguridad Digital no lo aprobó,</span><br />
+      no está en producción. Así de simple."
+    </p>
+    <p class="parallax-sub">Gate obligatorio antes de cada fase de despliegue</p>
+  </div>
+</div>
+
+<!-- SECCIÓN 4: DO / DON'T -->
+<section id="dodont" class="section-full bg-white">
+  <div class="section-inner">
+    <div class="section reveal">
+      <div class="section-header">
+        <div class="section-eyebrow">04 · Reglas de Operación</div>
+        <h2 class="section-title">Lo que SÍ y lo que NO haremos</h2>
+        <p class="section-subtitle">Para todo el equipo: Vibramente + equipo interno Saludsa. No negociables.</p>
+      </div>
+
+      <!-- DATOS -->
+      <h3 style="font-size:0.85rem;font-weight:800;color:var(--gray);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1rem" class="reveal">Datos y Privacidad</h3>
+      <div class="do-dont-grid reveal">
+        <div class="do-card">
+          <h3>✅ SÍ hacer</h3>
+          <div class="do-item"><span class="icon">✔️</span><div class="text"><strong>Tokenizar antes de enviar a IA</strong>Toda PII pasa por el módulo de tokenización antes de llegar a cualquier modelo o orquestador.</div></div>
+          <div class="do-item"><span class="icon">✔️</span><div class="text"><strong>Firmar DPA con cada proveedor</strong>Anthropic, OpenAI (Whisper), Perplexity. Sin DPA firmado, sin integración.</div></div>
+          <div class="do-item"><span class="icon">✔️</span><div class="text"><strong>Eliminar audio en 5 minutos</strong>Los archivos de voz del asesor deben borrarse automáticamente tras ser transcriptos.</div></div>
+          <div class="do-item"><span class="icon">✔️</span><div class="text"><strong>Mantener datos médicos dentro del perímetro</strong>Historiales, diagnósticos, tratamientos: nunca salen hacia APIs externas bajo ningún flujo.</div></div>
+          <div class="do-item"><span class="icon">✔️</span><div class="text"><strong>Implementar derecho a eliminación</strong>Cualquier afiliado puede solicitar borrado de sus datos del sistema. Proceso documentado y funcional.</div></div>
+        </div>
+        <div class="dont-card">
+          <h3>❌ NO hacer</h3>
+          <div class="dont-item"><span class="icon">🚫</span><div class="text"><strong>Enviar cédulas o datos médicos a la IA</strong>Ni como test, ni en staging, ni en producción. Usar datos sintéticos para desarrollo.</div></div>
+          <div class="dont-item"><span class="icon">🚫</span><div class="text"><strong>Usar Claude/GPT para analizar historiales clínicos</strong>Los modelos de IA de terceros no tienen autorización para recibir datos de salud de los afiliados.</div></div>
+          <div class="dont-item"><span class="icon">🚫</span><div class="text"><strong>Almacenar contexto de sesión más de 30 min</strong>El estado efímero de OpenClaw y LangGraph no debe persistirse en base de datos.</div></div>
+          <div class="dont-item"><span class="icon">🚫</span><div class="text"><strong>Usar datos reales en ambiente de desarrollo</strong>Dev y staging usan exclusivamente datos sintéticos. Los datos reales van solo a producción.</div></div>
+          <div class="dont-item"><span class="icon">🚫</span><div class="text"><strong>Compartir tokens entre asesores</strong>Cada sesión de asesor genera sus propios tokens de sesión. No compartir, no reutilizar.</div></div>
+        </div>
+      </div>
+
+      <!-- ACCESOS Y CREDENCIALES -->
+      <h3 style="font-size:0.85rem;font-weight:800;color:var(--gray);text-transform:uppercase;letter-spacing:0.1em;margin:2rem 0 1rem" class="reveal">Accesos y Credenciales</h3>
+      <div class="do-dont-grid reveal">
+        <div class="do-card">
+          <h3>✅ SÍ hacer</h3>
+          <div class="do-item"><span class="icon">✔️</span><div class="text"><strong>MFA en todos los accesos humanos</strong>Sin excepción. Asesores, admins, devs, equipo Vibramente.</div></div>
+          <div class="do-item"><span class="icon">✔️</span><div class="text"><strong>Usar AWS Secrets Manager para API keys</strong>Todas las credenciales de Claude, Perplexity, bases de datos: en Secrets Manager, con rotación automática.</div></div>
+          <div class="do-item"><span class="icon">✔️</span><div class="text"><strong>IAM con least privilege</strong>Cada componente tiene solo los permisos mínimos que necesita. Revisar permisos cada 90 días.</div></div>
+          <div class="do-item"><span class="icon">✔️</span><div class="text"><strong>Rotar credenciales según tabla SD</strong>API keys IA: 90 días. Credenciales BD: 30 días. Tokens de sesión: TTL automático.</div></div>
+        </div>
+        <div class="dont-card">
+          <h3>❌ NO hacer</h3>
+          <div class="dont-item"><span class="icon">🚫</span><div class="text"><strong>Hardcodear credenciales en código</strong>Ninguna API key, password ni token en el código fuente, ni en variables de entorno en texto plano.</div></div>
+          <div class="dont-item"><span class="icon">🚫</span><div class="text"><strong>Compartir cuentas de acceso</strong>Un usuario = una cuenta. Las cuentas compartidas eliminan la trazabilidad de auditoría.</div></div>
+          <div class="dont-item"><span class="icon">🚫</span><div class="text"><strong>Dar acceso a producción al equipo de desarrollo</strong>El entorno de producción está aislado de dev. Vibramente no tiene acceso directo a datos reales de producción.</div></div>
+          <div class="dont-item"><span class="icon">🚫</span><div class="text"><strong>Usar credenciales de producción en desarrollo</strong>Entornos separados con credenciales separadas. Nunca reutilizar.</div></div>
+        </div>
+      </div>
+
+      <!-- IA Y MODELOS -->
+      <h3 style="font-size:0.85rem;font-weight:800;color:var(--gray);text-transform:uppercase;letter-spacing:0.1em;margin:2rem 0 1rem" class="reveal">Modelos de IA y Orquestadores</h3>
+      <div class="do-dont-grid reveal">
+        <div class="do-card">
+          <h3>✅ SÍ hacer</h3>
+          <div class="do-item"><span class="icon">✔️</span><div class="text"><strong>Human-in-the-loop en cotizaciones</strong>El asesor revisa y aprueba antes de enviar al prospecto. El sistema no envía solo.</div></div>
+          <div class="do-item"><span class="icon">✔️</span><div class="text"><strong>Validar y sanitizar inputs al modelo</strong>Proteger contra prompt injection. Filtrar caracteres especiales y payloads maliciosos.</div></div>
+          <div class="do-item"><span class="icon">✔️</span><div class="text"><strong>Monitorear drift y sesgos</strong>Evaluación mensual de calidad de outputs del modelo. Documentar cualquier anomalía.</div></div>
+          <div class="do-item"><span class="icon">✔️</span><div class="text"><strong>Documentar system prompts y configuración</strong>Todo el comportamiento del agente debe estar versionado en git con review obligatorio.</div></div>
+        </div>
+        <div class="dont-card">
+          <h3>❌ NO hacer</h3>
+          <div class="dont-item"><span class="icon">🚫</span><div class="text"><strong>Permitir que el agente envíe cotizaciones solo</strong>Sin aprobación humana. Human-in-the-loop no es opcional, es una garantía de seguridad.</div></div>
+          <div class="dont-item"><span class="icon">🚫</span><div class="text"><strong>Usar modelos de IA no aprobados</strong>Solo los modelos documentados y con DPA firmado: Claude (Anthropic), Whisper (self-hosted). Sin improvvisaciones con GPT-4 u otros.</div></div>
+          <div class="dont-item"><span class="icon">🚫</span><div class="text"><strong>Confiar ciegamente en outputs del modelo</strong>Claude puede aluci­nar. Las cotizaciones deben ser verificadas por el asesor antes de ser enviadas.</div></div>
+          <div class="dont-item"><span class="icon">🚫</span><div class="text"><strong>Usar GitHub Copilot en entorno de producción</strong>Copilot es solo para dev (Vibramente). Sin acceso a infraestructura ni datos de producción de Saludsa.</div></div>
+        </div>
+      </div>
+
+      <!-- DESARROLLO -->
+      <h3 style="font-size:0.85rem;font-weight:800;color:var(--gray);text-transform:uppercase;letter-spacing:0.1em;margin:2rem 0 1rem" class="reveal">Desarrollo y Despliegue</h3>
+      <div class="do-dont-grid reveal">
+        <div class="do-card">
+          <h3>✅ SÍ hacer</h3>
+          <div class="do-item"><span class="icon">✔️</span><div class="text"><strong>Code review obligatorio para cambios críticos</strong>Cambios en tokenización, system prompts, IAM: revisión por al menos 2 personas.</div></div>
+          <div class="do-item"><span class="icon">✔️</span><div class="text"><strong>SAST en cada Pull Request</strong>Análisis estático automático. Ningún PR pasa si tiene vulnerabilidades críticas o altas.</div></div>
+          <div class="do-item"><span class="icon">✔️</span><div class="text"><strong>Rollout gradual a producción</strong>Primero 3–5 asesores piloto. Validar métricas antes de escalar al equipo completo.</div></div>
+          <div class="do-item"><span class="icon">✔️</span><div class="text"><strong>Plan de respuesta a incidentes activo</strong>Documentado, probado, con contactos de Seguridad Digital y escalamiento definido.</div></div>
+        </div>
+        <div class="dont-card">
+          <h3>❌ NO hacer</h3>
+          <div class="dont-item"><span class="icon">🚫</span><div class="text"><strong>Desplegar a producción sin aprobación de Seguridad Digital</strong>Los Gates son obligatorios. No hay excepciones por urgencia o presión de negocio.</div></div>
+          <div class="dont-item"><span class="icon">🚫</span><div class="text"><strong>Mezclar ambientes (dev/staging/prod)</strong>Tres entornos completamente separados. Nunca usar una credencial o dataset de uno en otro.</div></div>
+          <div class="dont-item"><span class="icon">🚫</span><div class="text"><strong>Deshabilitar logs para "mejorar performance"</strong>Los logs son inmutables y obligatorios. Si hay problema de performance, optimizar otra cosa.</div></div>
+          <div class="dont-item"><span class="icon">🚫</span><div class="text"><strong>Push directo a rama main/master</strong>Todo cambio va por Pull Request con review. Sin excepciones en código que toca seguridad.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 5: CHECKLIST PRE-DESPLIEGUE -->
+<section id="checklist" class="section-full bg-gray">
+  <div class="section-inner">
+    <div class="section reveal">
+      <div class="section-header">
+        <div class="section-eyebrow">05 · Pre-Despliegue</div>
+        <h2 class="section-title">Checklist completo antes de ir a producción</h2>
+        <p class="section-subtitle">Todos los ítems marcados como CRÍTICO son requisitos previos obligatorios. Los ALTO deben estar resueltos antes del despliegue.</p>
+      </div>
+
+      <div class="grid-2 reveal">
+        <!-- CHECKLIST 1 -->
+        <div class="checklist">
+          <div class="checklist-title">🔒 Datos y Privacidad</div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div class="check-label"><strong>DPIA completado y firmado</strong><span>Evaluación de impacto en privacidad aprobada por Legal y SD</span></div>
+            <span class="check-tag tag-critical">CRÍTICO</span>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div class="check-label"><strong>DPA firmado con Anthropic (Claude)</strong><span>Zero-training, zero-retention confirmado contractualmente</span></div>
+            <span class="check-tag tag-critical">CRÍTICO</span>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div class="check-label"><strong>DPA firmado con proveedores Whisper y Perplexity</strong><span>Condiciones de procesamiento de datos documentadas</span></div>
+            <span class="check-tag tag-critical">CRÍTICO</span>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div class="check-label"><strong>Módulo de tokenización testeado (≥90% coverage)</strong><span>Tests unitarios e integración para el flujo PII→token</span></div>
+            <span class="check-tag tag-critical">CRÍTICO</span>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div class="check-label"><strong>TTL de audio (5 min) validado y funcionando</strong><span>Prueba con file real: confirmar eliminación automática</span></div>
+            <span class="check-tag tag-high">ALTO</span>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div class="check-label"><strong>TTL sesión OpenClaw (30 min) configurado</strong><span>Contexto de sesión se limpia al expirar</span></div>
+            <span class="check-tag tag-high">ALTO</span>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div class="check-label"><strong>Proceso de eliminación de datos documentado</strong><span>Flujo completo para requests de borrado de afiliados</span></div>
+            <span class="check-tag tag-high">ALTO</span>
+          </div>
+        </div>
+
+        <!-- CHECKLIST 2 -->
+        <div class="checklist">
+          <div class="checklist-title">🔑 Autenticación y Accesos</div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div class="check-label"><strong>MFA activado para todos los usuarios humanos</strong><span>Asesores, admins, devs Vibramente, equipo interno</span></div>
+            <span class="check-tag tag-critical">CRÍTICO</span>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div class="check-label"><strong>IAM configurado con least privilege</strong><span>Cada service account con permisos mínimos verificados</span></div>
+            <span class="check-tag tag-critical">CRÍTICO</span>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div class="check-label"><strong>Credenciales en AWS Secrets Manager</strong><span>Cero credenciales hardcoded en código o variables de entorno</span></div>
+            <span class="check-tag tag-critical">CRÍTICO</span>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div class="check-label"><strong>Entornos de dev/staging/prod completamente separados</strong><span>Credenciales distintas, datos distintos, VPCs distintas</span></div>
+            <span class="check-tag tag-high">ALTO</span>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div class="check-label"><strong>GitHub Copilot sin acceso a infra de producción</strong><span>Verificado que el entorno dev de Vibramente está aislado</span></div>
+            <span class="check-tag tag-high">ALTO</span>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div class="check-label"><strong>Rotación de credenciales programada</strong><span>API keys IA: 90 días. BD: 30 días. En calendario.</span></div>
+            <span class="check-tag tag-medium">MEDIO</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal" style="margin-top:1.5rem">
+        <!-- CHECKLIST 3 -->
+        <div class="checklist">
+          <div class="checklist-title">🏗️ Infraestructura y Red</div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div class="check-label"><strong>AWS WAF configurado y activo</strong><span>Reglas para OWASP Top 10, rate limiting, geo-blocking si aplica</span></div>
+            <span class="check-tag tag-critical">CRÍTICO</span>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div class="check-label"><strong>CloudTrail activo con retención 1 año</strong><span>Logs inmutables. Todos los eventos de API registrados.</span></div>
+            <span class="check-tag tag-critical">CRÍTICO</span>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div class="check-label"><strong>S3 con cifrado AES-256 activado</strong><span>Server-side encryption en todos los buckets con datos</span></div>
+            <span class="check-tag tag-high">ALTO</span>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div class="check-label"><strong>TLS 1.2+ en todas las comunicaciones</strong><span>Ninguna conexión HTTP sin cifrar entre componentes</span></div>
+            <span class="check-tag tag-high">ALTO</span>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div class="check-label"><strong>Contenedores Docker con non-root user</strong><span>Ningún contenedor corre como root en producción</span></div>
+            <span class="check-tag tag-high">ALTO</span>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div class="check-label"><strong>Allowlist de endpoints externos configurada</strong><span>API Gateway con lista explícita de URLs externas permitidas</span></div>
+            <span class="check-tag tag-high">ALTO</span>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div class="check-label"><strong>Alertas de consumo de tokens IA activas</strong><span>CloudWatch alarm si se supera umbral mensual definido</span></div>
+            <span class="check-tag tag-medium">MEDIO</span>
+          </div>
+        </div>
+
+        <!-- CHECKLIST 4 -->
+        <div class="checklist">
+          <div class="checklist-title">🔬 Pruebas de Seguridad</div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div class="check-label"><strong>Pentesting realizado por Seguridad Digital</strong><span>Sin vulnerabilidades CRÍTICAS o ALTAS abiertas</span></div>
+            <span class="check-tag tag-critical">CRÍTICO</span>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div class="check-label"><strong>SAST en CI/CD configurado y pasando</strong><span>Pipeline automático en cada PR al repositorio del proyecto</span></div>
+            <span class="check-tag tag-critical">CRÍTICO</span>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div class="check-label"><strong>Pruebas de prompt injection ejecutadas</strong><span>Intentos de bypass del sistema validados y bloqueados</span></div>
+            <span class="check-tag tag-high">ALTO</span>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div class="check-label"><strong>Prueba de flujo completo en staging</strong><span>Con datos sintéticos. Validar tokenización, IA, logs, human-review</span></div>
+            <span class="check-tag tag-high">ALTO</span>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div class="check-label"><strong>Test de eliminación de audio (5 min)</strong><span>Confirmar que el file se elimina y no es recuperable</span></div>
+            <span class="check-tag tag-high">ALTO</span>
+          </div>
+          <div class="check-item">
+            <div class="check-box"></div>
+            <div class="check-label"><strong>Firma de liberación de Seguridad Digital obtenida</strong><span>Documento formal aprobado antes del go-live</span></div>
+            <span class="check-tag tag-critical">CRÍTICO</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHECKLIST 5: IA ESPECÍFICO -->
+      <div class="checklist reveal" style="margin-top:1.5rem">
+        <div class="checklist-title">🤖 Específico para Agentes IA (Sección 9 - Guía SD)</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0">
+          <div>
+            <div class="check-item">
+              <div class="check-box"></div>
+              <div class="check-label"><strong>Evaluación de riesgo del modelo IA documentada</strong><span>Qué puede salir mal, qué mitigaciones existen</span></div>
+              <span class="check-tag tag-high">ALTO</span>
+            </div>
+            <div class="check-item">
+              <div class="check-box"></div>
+              <div class="check-label"><strong>System prompts versionados en git</strong><span>Con review obligatorio. Sin cambios directos en producción.</span></div>
+              <span class="check-tag tag-high">ALTO</span>
+            </div>
+            <div class="check-item">
+              <div class="check-box"></div>
+              <div class="check-label"><strong>Outputs del modelo filtrados antes de mostrarse</strong><span>Validación de que no hay PII en respuestas del agente</span></div>
+              <span class="check-tag tag-high">ALTO</span>
+            </div>
+            <div class="check-item">
+              <div class="check-box"></div>
+              <div class="check-label"><strong>Human-in-the-loop funcional en cotizaciones</strong><span>Asesor debe aprobar explícitamente antes de envío</span></div>
+              <span class="check-tag tag-critical">CRÍTICO</span>
+            </div>
+          </div>
+          <div>
+            <div class="check-item">
+              <div class="check-box"></div>
+              <div class="check-label"><strong>Monitoreo de uso de tokens por sesión</strong><span>Límite de 4,000 tokens/llamada a Claude configurado</span></div>
+              <span class="check-tag tag-medium">MEDIO</span>
+            </div>
+            <div class="check-item">
+              <div class="check-box"></div>
+              <div class="check-label"><strong>Dashboard de consumo operativo</strong><span>Por asesor, por agente, por tipo de tarea</span></div>
+              <span class="check-tag tag-medium">MEDIO</span>
+            </div>
+            <div class="check-item">
+              <div class="check-box"></div>
+              <div class="check-label"><strong>Plan de revisión mensual de modelo programado</strong><span>Evaluar drift, sesgos y calidad de outputs periódicamente</span></div>
+              <span class="check-tag tag-medium">MEDIO</span>
+            </div>
+            <div class="check-item">
+              <div class="check-box"></div>
+              <div class="check-label"><strong>Proceso de desactivación de emergencia documentado</strong><span>¿Cómo se apaga el sistema si hay incidente grave?</span></div>
+              <span class="check-tag tag-high">ALTO</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 6: ROLES -->
+<section id="roles" class="section-full bg-white">
+  <div class="section-inner">
+    <div class="section reveal">
+      <div class="section-header">
+        <div class="section-eyebrow">06 · Roles y Responsabilidades</div>
+        <h2 class="section-title">Quién hace qué</h2>
+        <p class="section-subtitle">Extraído de la Sección 10.4 de la Guía SD, adaptado al contexto del Proyecto Brasil.</p>
+      </div>
+
+      <div class="roles-grid reveal">
+        <div class="role-badge">
+          <div class="role-name">🛡️ Seguridad Digital (SD)</div>
+          <div class="role-team">Saludsa · Aprobador Final</div>
+          <div class="role-tasks">Revisar arquitectura de seguridad · Ejecutar pentesting · Firmar liberación a producción · Revisar evaluaciones periódicas · Gestionar incidentes de seguridad</div>
+        </div>
+        <div class="role-badge">
+          <div class="role-name">⚖️ Legal / DPO</div>
+          <div class="role-team">Saludsa · Compliance</div>
+          <div class="role-tasks">Aprobar DPIA · Revisar y firmar DPAs con proveedores IA · Verificar cumplimiento LOPDP/SBS · Gestionar solicitudes de eliminación de datos</div>
+        </div>
+        <div class="role-badge">
+          <div class="role-name">🏗️ Equipo de Desarrollo (Vibramente)</div>
+          <div class="role-team">Vibramente · Implementador</div>
+          <div class="role-tasks">Desarrollar según controles de esta guía · SAST en cada PR · Documentar arquitectura · Reportar vulnerabilidades a SD · Sin acceso a datos reales de producción</div>
+        </div>
+        <div class="role-badge">
+          <div class="role-name">📊 Product Owner / Felipe</div>
+          <div class="role-team">Saludsa · Sponsor</div>
+          <div class="role-tasks">Coordinar Gates de aprobación · Priorizar resolución de vulnerabilidades · Aprobar rollout gradual · Reportar a Comité</div>
+        </div>
+        <div class="role-badge">
+          <div class="role-name">💼 Asesores Comerciales</div>
+          <div class="role-team">Saludsa · Usuarios finales</div>
+          <div class="role-tasks">Activar flujos manualmente · Revisar y aprobar cotizaciones antes de envío · Reportar comportamientos anómalos del sistema · No compartir credenciales</div>
+        </div>
+        <div class="role-badge">
+          <div class="role-name">🔧 DevOps / Infra</div>
+          <div class="role-team">Vibramente / Saludsa</div>
+          <div class="role-tasks">Mantener CloudTrail activo · Gestionar rotación de credenciales · Monitorear CloudWatch · Responder alertas de anomalías · Backup y recuperación</div>
+        </div>
+      </div>
+
+      <!-- TIEMPOS -->
+      <h3 style="font-size:1rem;font-weight:800;color:var(--navy);margin:2.5rem 0 1rem" class="reveal">⏱️ Tiempos estándar de evaluación (Sección 10.1 — Guía SD)</h3>
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo de evaluación</th>
+              <th>Tiempo estándar</th>
+              <th>Aplicable al Proyecto Brasil</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Revisión de arquitectura de seguridad</td><td>5–10 días hábiles</td><td>✅ Gate 1 — antes de desarrollo</td></tr>
+            <tr><td>Evaluación de APIs y microservicios</td><td>5–10 días hábiles</td><td>✅ API Gateway + integraciones IA</td></tr>
+            <tr><td>Prueba de penetración (pentesting)</td><td>10–15 días hábiles</td><td>✅ Gate 3 — antes de staging</td></tr>
+            <tr><td>Revisión de proyecto IA completo</td><td>10–15 días hábiles</td><td>✅ Gate 4 — antes de producción</td></tr>
+            <tr><td>Evaluación periódica anual</td><td>5–10 días hábiles</td><td>✅ Gobernanza continua (post-launch)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="alert info reveal" style="margin-top:1.5rem">
+        <span class="alert-icon">📅</span>
+        <div class="alert-text">
+          <strong>Planificación del proyecto</strong>
+          Suma los tiempos de evaluación al cronograma. Los 4 Gates obligatorios representan aproximadamente <strong>35–50 días hábiles</strong> de evaluaciones de Seguridad Digital en total. Planifica en consecuencia para no bloquear el lanzamiento.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARALLAX 4 -->
+<div class="parallax-banner navy">
+  <div class="parallax-content">
+    <p class="parallax-quote">
+      "LOPDP · SBS · ISO 27001<br />
+      <span class="highlight">Tres marcos. Una arquitectura. Cero compromisos.</span>"
+    </p>
+    <p class="parallax-sub">Marco regulatorio del Proyecto Brasil · Ecuador 2026</p>
+  </div>
+</div>
+
+<!-- SECCIÓN 7: RESUMEN EJECUTIVO -->
+<section class="section-full bg-gray">
+  <div class="section-inner">
+    <div class="section reveal">
+      <div class="section-header">
+        <div class="section-eyebrow">07 · Resumen Ejecutivo</div>
+        <h2 class="section-title">Las 10 reglas de oro</h2>
+        <p class="section-subtitle">Para pegar en la pared del equipo. Si algo entra en conflicto con estas reglas, para y consulta con Seguridad Digital.</p>
+      </div>
+
+      <div class="grid-2 reveal">
+        <div class="card navy-accent">
+          <div style="font-size:2rem;margin-bottom:0.5rem">1️⃣</div>
+          <div class="card-title">Los datos sensibles NUNCA salen del perímetro</div>
+          <div class="card-text">Cédulas, historiales médicos, datos financieros. Permanecen en Saludsa. Siempre.</div>
+        </div>
+        <div class="card navy-accent">
+          <div style="font-size:2rem;margin-bottom:0.5rem">2️⃣</div>
+          <div class="card-title">Sin DPA firmado, sin integración</div>
+          <div class="card-text">Cada proveedor de IA externo requiere un contrato de protección de datos antes de recibir cualquier dato, aunque sea tokenizado.</div>
+        </div>
+        <div class="card navy-accent">
+          <div style="font-size:2rem;margin-bottom:0.5rem">3️⃣</div>
+          <div class="card-title">Sin aprobación de SD, no hay producción</div>
+          <div class="card-text">Los 4 Gates son obligatorios. La presión de negocio no los elimina. La urgencia no los salta.</div>
+        </div>
+        <div class="card navy-accent">
+          <div style="font-size:2rem;margin-bottom:0.5rem">4️⃣</div>
+          <div class="card-title">El humano siempre está en el circuito</div>
+          <div class="card-text">El asesor activa, revisa y aprueba. El sistema no actúa solo sobre datos de clientes.</div>
+        </div>
+        <div class="card navy-accent">
+          <div style="font-size:2rem;margin-bottom:0.5rem">5️⃣</div>
+          <div class="card-title">MFA sin excepciones</div>
+          <div class="card-text">Todos los accesos humanos al sistema. Sin importar el rol, la urgencia o el tiempo.</div>
+        </div>
+        <div class="card navy-accent">
+          <div style="font-size:2rem;margin-bottom:0.5rem">6️⃣</div>
+          <div class="card-title">Logs inmutables, 1 año mínimo</div>
+          <div class="card-text">Cada acción del sistema queda registrada. No se borran, no se modifican. Trazabilidad total.</div>
+        </div>
+        <div class="card navy-accent">
+          <div style="font-size:2rem;margin-bottom:0.5rem">7️⃣</div>
+          <div class="card-title">Cero credenciales en código</div>
+          <div class="card-text">Todo en AWS Secrets Manager. Con rotación automática. Sin excepciones en ningún ambiente.</div>
+        </div>
+        <div class="card navy-accent">
+          <div style="font-size:2rem;margin-bottom:0.5rem">8️⃣</div>
+          <div class="card-title">Tokenizar primero, enviar después</div>
+          <div class="card-text">El módulo de tokenización es la primera barrera. Sin él, ningún dato llega a los orquestadores o modelos IA.</div>
+        </div>
+        <div class="card navy-accent">
+          <div style="font-size:2rem;margin-bottom:0.5rem">9️⃣</div>
+          <div class="card-title">Rollout gradual siempre</div>
+          <div class="card-text">3–5 asesores piloto. Validar métricas. Luego escalar. Sin big-bang deployments.</div>
+        </div>
+        <div class="card gold-accent" style="border-left:4px solid var(--gold)">
+          <div style="font-size:2rem;margin-bottom:0.5rem">🔟</div>
+          <div class="card-title">Documentar todo, versionar todo</div>
+          <div class="card-text">Arquitectura, system prompts, IAM, cambios, incidentes. Si no está documentado, no existe para Seguridad Digital.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="margin-bottom:0.5rem">
+    <strong>Guía Maestra de Implementación Segura de IA · Saludsa</strong>
+  </p>
+  <p>
+    Versión 1.0 · Mayo 2026 · Basada en Guía de Mejores Prácticas de Seguridad Digital v3 (Sep 2025)<br />
+    Proyecto Brasil · Stack: OpenClaw + n8n + LangGraph + Claude + Whisper + AWS<br />
+    <span style="color:rgba(255,255,255,0.4);font-size:0.7rem">Generado por Tony Cross · Vibramente × Saludsa</span>
+  </p>
+</footer>
+
+<!-- SCROLL REVEAL -->
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
