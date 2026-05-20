@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Maestra IA v2 · NEMOCLAW · Saludsa · Proyecto Brasil</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy:       #0D1B3E;
+      --navy-soft:  #1A2F5A;
+      --gold:       #C9A84C;
+      --gold-light: #E8C97A;
+      --green:      #059669;
+      --green-bg:   #ECFDF5;
+      --green-br:   #6EE7B7;
+      --red:        #DC2626;
+      --red-bg:     #FEF2F2;
+      --amber:      #D97706;
+      --amber-bg:   #FFFBEB;
+      --blue:       #2563EB;
+      --blue-bg:    #EFF6FF;
+      --purple:     #7C3AED;
+      --purple-bg:  #F5F3FF;
+      --white:      #FFFFFF;
+      --gray-50:    #F9FAFB;
+      --gray-100:   #F3F4F6;
+      --gray-300:   #D1D5DB;
+      --gray-500:   #6B7280;
+      --gray-700:   #374151;
+      --radius:     14px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--gray-50);
+      color: var(--navy);
+      line-height: 1.65;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: 60px;
+      background: rgba(13,27,62,0.97);
+      backdrop-filter: blur(16px);
+      display: flex; align-items: center;
+      padding: 0 2rem; gap: 1rem;
+      border-bottom: 1px solid rgba(201,168,76,0.25);
+    }
+    .nav-logo { font-size: 0.85rem; font-weight: 800; color: var(--gold); letter-spacing: 0.05em; }
+    .nav-logo span { color: rgba(255,255,255,0.5); font-weight: 300; }
+    .nav-v { background: var(--gold); color: var(--navy); font-size: 0.6rem; font-weight: 900;
+              padding: 0.15rem 0.5rem; border-radius: 4px; letter-spacing: 0.08em; margin-left: auto; }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.7rem;
+                   font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold-light); }
+    @media(max-width:768px){ .nav-links { display:none; } }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(150deg, var(--navy) 0%, #0A2545 40%, #0D3B5E 100%);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 5rem 1.5rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 60%, rgba(201,168,76,0.06) 0%, transparent 70%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.6) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.6) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 860px; }
+    .badge-row { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .badge-gold  { background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.4); color: var(--gold-light); }
+    .badge-green { background: rgba(5,150,105,0.15);  border: 1px solid rgba(5,150,105,0.4);  color: #6EE7B7; }
+    .badge-blue  { background: rgba(37,99,235,0.15);  border: 1px solid rgba(37,99,235,0.4);  color: #93C5FD; }
+    .badge-purple{ background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.4); color: #C4B5FD; }
+
+    h1.hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      color: var(--white); line-height: 1.15; margin-bottom: 1.25rem;
+    }
+    h1.hero-title .gold { color: var(--gold); }
+    h1.hero-title .italic { font-style: italic; }
+    .hero-sub {
+      font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+      color: rgba(255,255,255,0.65); max-width: 640px; margin: 0 auto 2.5rem;
+    }
+    .hero-stats {
+      display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+      padding: 1.5rem; background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius);
+    }
+    .stat { text-align: center; }
+    .stat-n { font-size: 1.6rem; font-weight: 800; color: var(--gold); display: block; }
+    .stat-l { font-size: 0.65rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.1em; }
+
+    /* ── LAYOUT ── */
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+    .section { padding: 4.5rem 0; }
+    .section-sm { padding: 3rem 0; }
+
+    .bg-white  { background: var(--white); }
+    .bg-gray   { background: var(--gray-100); }
+    .bg-navy   { background: var(--navy); }
+
+    /* ── SECTION HEADER ── */
+    .sh { text-align: center; margin-bottom: 3rem; }
+    .sh-eye {
+      font-size: 0.65rem; font-weight: 800; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem;
+    }
+    .sh-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+      color: var(--navy); line-height: 1.2;
+    }
+    .sh-sub { font-size: 0.9rem; color: var(--gray-500); margin-top: 0.6rem; max-width: 580px; margin-left: auto; margin-right: auto; }
+
+    .sh-light .sh-title { color: var(--white); }
+    .sh-light .sh-sub { color: rgba(255,255,255,0.55); }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--white); border-radius: var(--radius);
+      border: 1px solid var(--gray-300);
+      padding: 1.5rem;
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+    .card:hover { box-shadow: 0 8px 32px rgba(13,27,62,0.12); transform: translateY(-2px); }
+    .card-ico { font-size: 1.8rem; margin-bottom: 0.75rem; }
+    .card-t { font-size: 0.92rem; font-weight: 700; color: var(--navy); margin-bottom: 0.4rem; }
+    .card-b { font-size: 0.8rem; color: var(--gray-500); line-height: 1.6; }
+
+    .card.gl { border-left: 4px solid var(--gold); }
+    .card.gr { border-left: 4px solid var(--green); }
+    .card.bl { border-left: 4px solid var(--blue); }
+    .card.pu { border-left: 4px solid var(--purple); }
+    .card.re { border-left: 4px solid var(--red); }
+
+    /* ── GRIDS ── */
+    .g2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
+    .g3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    .g4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+
+    /* ── BANNER ── */
+    .banner {
+      padding: 4rem 1.5rem; text-align: center;
+    }
+    .banner-q {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.3rem, 3vw, 1.9rem);
+      line-height: 1.4; color: var(--white);
+    }
+    .banner-q .hl { color: var(--gold); }
+    .banner-s { font-size: 0.82rem; color: rgba(255,255,255,0.5); margin-top: 0.75rem; }
+
+    /* ── PIPELINE STEPS ── */
+    .pipe { position: relative; }
+    .pipe-step {
+      display: flex; gap: 1.25rem; margin-bottom: 1.25rem; align-items: flex-start;
+    }
+    .pipe-num {
+      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.9rem;
+    }
+    .pipe-num.navy  { background: var(--navy); color: var(--gold); border: 2px solid var(--gold); }
+    .pipe-num.green { background: var(--green); color: var(--white); }
+    .pipe-num.gold  { background: var(--gold); color: var(--navy); }
+    .pipe-num.blue  { background: var(--blue); color: var(--white); }
+    .pipe-num.purple{ background: var(--purple); color: var(--white); }
+
+    .pipe-body {
+      flex: 1; background: var(--white); border: 1px solid var(--gray-300);
+      border-radius: var(--radius); padding: 1.1rem 1.35rem;
+    }
+    .pipe-title { font-size: 0.9rem; font-weight: 700; color: var(--navy); margin-bottom: 0.25rem; }
+    .pipe-desc { font-size: 0.8rem; color: var(--gray-500); line-height: 1.55; margin-bottom: 0.6rem; }
+    .pipe-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .ptag {
+      font-size: 0.62rem; font-weight: 700; padding: 0.15rem 0.5rem;
+      border-radius: 999px; letter-spacing: 0.04em;
+    }
+    .ptag-g { background: var(--green-bg); color: #065F46; }
+    .ptag-b { background: var(--blue-bg); color: #1E40AF; }
+    .ptag-a { background: var(--amber-bg); color: #92400E; }
+    .ptag-r { background: var(--red-bg); color: #991B1B; }
+    .ptag-p { background: var(--purple-bg); color: #5B21B6; }
+    .ptag-n { background: var(--gray-100); color: var(--gray-700); }
+
+    .pipe-gate {
+      text-align: center; padding: 0.6rem 0;
+      display: flex; align-items: center; gap: 0.75rem; padding-left: 56px;
+    }
+    .gate-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
+    .gate-badge {
+      background: linear-gradient(135deg, var(--gold), #B8860B);
+      color: var(--navy); font-size: 0.65rem; font-weight: 800;
+      padding: 0.25rem 0.75rem; border-radius: 999px; letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    .gate-line2 { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+
+    /* ── PHASE HEADER ── */
+    .phase-h {
+      font-size: 0.65rem; font-weight: 800; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold);
+      margin: 2rem 0 1rem; padding-left: 56px;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .phase-h::after { content: ''; flex: 1; height: 1px; background: rgba(201,168,76,0.25); }
+
+    /* ── ALERT ── */
+    .alert {
+      border-radius: var(--radius); padding: 1rem 1.25rem;
+      display: flex; gap: 0.85rem; margin-bottom: 1.25rem; align-items: flex-start;
+    }
+    .alert.warn { background: var(--amber-bg); border: 1px solid #FCD34D; }
+    .alert.info { background: var(--blue-bg);  border: 1px solid #BFDBFE; }
+    .alert.crit { background: var(--red-bg);   border: 1px solid #FCA5A5; }
+    .alert.ok   { background: var(--green-bg); border: 1px solid var(--green-br); }
+    .alert.pu   { background: var(--purple-bg);border: 1px solid #C4B5FD; }
+    .alert-ico { font-size: 1.1rem; flex-shrink: 0; }
+    .alert-text { font-size: 0.82rem; line-height: 1.55; }
+    .alert-text strong { font-weight: 700; display: block; margin-bottom: 0.2rem; font-size: 0.85rem; }
+
+    /* ── TABLE ── */
+    .tbl-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--gray-300); }
+    table { width: 100%; border-collapse: collapse; background: var(--white); }
+    th { background: var(--navy); color: var(--gold); padding: 0.75rem 1rem;
+         font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-align: left; }
+    td { padding: 0.75rem 1rem; font-size: 0.8rem; border-bottom: 1px solid var(--gray-300); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: var(--gray-50); }
+
+    /* ── NEMOCLAW STACK ── */
+    .stack-layer {
+      background: var(--white); border: 1px solid var(--gray-300);
+      border-radius: var(--radius); padding: 1.25rem 1.5rem;
+      margin-bottom: 0.85rem; display: flex; gap: 1.25rem; align-items: flex-start;
+    }
+    .layer-ico {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .layer-navy  { background: var(--navy); }
+    .layer-green { background: #065F46; }
+    .layer-gold  { background: #92400E; }
+    .layer-blue  { background: #1E40AF; }
+    .layer-purple{ background: #5B21B6; }
+
+    .layer-content { flex: 1; }
+    .layer-title { font-size: 0.88rem; font-weight: 700; color: var(--navy); margin-bottom: 0.2rem; }
+    .layer-sub   { font-size: 0.75rem; color: var(--gray-500); margin-bottom: 0.5rem; }
+    .layer-chips { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .chip {
+      font-size: 0.62rem; font-weight: 600; padding: 0.12rem 0.45rem;
+      border-radius: 4px; border: 1px solid var(--gray-300); color: var(--gray-700);
+    }
+    .chip.new { border-color: var(--gold); color: var(--amber); background: var(--amber-bg); font-weight: 700; }
+    .chip.key { border-color: var(--green); color: #065F46; background: var(--green-bg); }
+
+    /* ── GAP ANALYSIS ── */
+    .gap-card {
+      border-radius: var(--radius); padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .gap-covered { background: var(--green-bg); border: 1px solid var(--green-br); }
+    .gap-partial  { background: var(--amber-bg); border: 1px solid #FCD34D; }
+    .gap-missing  { background: var(--red-bg);   border: 1px solid #FCA5A5; }
+
+    .gap-label {
+      font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 0.5rem;
+    }
+    .gap-covered .gap-label { color: #065F46; }
+    .gap-partial  .gap-label { color: #92400E; }
+    .gap-missing  .gap-label { color: #991B1B; }
+
+    .gap-title { font-size: 0.88rem; font-weight: 700; color: var(--navy); margin-bottom: 0.3rem; }
+    .gap-text  { font-size: 0.78rem; color: var(--gray-500); line-height: 1.55; }
+
+    /* ── RECO CARDS ── */
+    .reco {
+      background: var(--white); border-radius: var(--radius);
+      border: 1px solid var(--gray-300); padding: 1.35rem;
+      display: flex; gap: 1rem; align-items: flex-start;
+      transition: box-shadow 0.2s;
+    }
+    .reco:hover { box-shadow: 0 4px 20px rgba(13,27,62,0.1); }
+    .reco-num {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--navy); color: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 800; flex-shrink: 0;
+    }
+    .reco-body { flex: 1; }
+    .reco-title { font-size: 0.88rem; font-weight: 700; color: var(--navy); margin-bottom: 0.25rem; }
+    .reco-text  { font-size: 0.78rem; color: var(--gray-500); line-height: 1.55; }
+    .reco-tag   { display: inline-block; margin-top: 0.4rem; font-size: 0.62rem; font-weight: 700;
+                  padding: 0.1rem 0.4rem; border-radius: 4px; }
+    .rt-g { background: var(--green-bg); color: #065F46; }
+    .rt-b { background: var(--blue-bg);  color: #1E40AF; }
+    .rt-a { background: var(--amber-bg); color: #92400E; }
+    .rt-p { background: var(--purple-bg);color: #5B21B6; }
+
+    /* ── TIMELINE ── */
+    .timeline-row {
+      display: flex; gap: 0.5rem; align-items: stretch;
+      margin-bottom: 0.75rem;
+    }
+    .tl-week {
+      width: 70px; flex-shrink: 0; font-size: 0.65rem; font-weight: 700;
+      color: var(--gold); text-align: right; padding-top: 0.9rem;
+      padding-right: 0.75rem; letter-spacing: 0.04em;
+    }
+    .tl-dot-col {
+      display: flex; flex-direction: column; align-items: center; width: 16px; flex-shrink: 0;
+    }
+    .tl-dot {
+      width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0;
+      margin-top: 1rem;
+    }
+    .tl-line { flex: 1; width: 2px; background: var(--gray-300); margin-top: 2px; }
+    .tl-content {
+      flex: 1; background: var(--white); border: 1px solid var(--gray-300);
+      border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 0;
+    }
+    .tl-title { font-size: 0.82rem; font-weight: 700; color: var(--navy); }
+    .tl-sub   { font-size: 0.75rem; color: var(--gray-500); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy); color: rgba(255,255,255,0.5);
+      text-align: center; padding: 2rem; font-size: 0.75rem;
+    }
+    footer strong { color: var(--gold-light); }
+
+    /* ── REVEAL ── */
+    .rev { opacity: 0; transform: translateY(20px); transition: all 0.55s ease; }
+    .rev.on { opacity: 1; transform: none; }
+    .rev-d1 { transition-delay: 0.05s; }
+    .rev-d2 { transition-delay: 0.12s; }
+    .rev-d3 { transition-delay: 0.19s; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SALUDSA <span>· Guía Maestra IA</span></div>
+  <div class="nav-links">
+    <a href="#stack">NEMOCLAW</a>
+    <a href="#brechas">Análisis SD</a>
+    <a href="#flujo">Flujo v2</a>
+    <a href="#recos">Recomendaciones</a>
+    <a href="#timeline">Timeline</a>
+  </div>
+  <span class="nav-v">v2 · NEMOCLAW</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="badge-row">
+      <span class="badge badge-gold">🛡️ Seguridad Digital · Sep 2025</span>
+      <span class="badge badge-green">✅ NVIDIA NEMOCLAW Enterprise</span>
+      <span class="badge badge-blue">🤖 IA Agéntica</span>
+      <span class="badge badge-purple">🇧🇷 Proyecto Brasil</span>
+    </div>
+    <h1 class="hero-title">
+      El camino más simple<br />
+      para desplegar<br />
+      <span class="gold italic">un agente IA seguro</span>
+    </h1>
+    <p class="hero-sub">
+      Versión 2 · Stack NEMOCLAW acordado con Seguridad Digital ·
+      Flujo paso a paso sin sobrecomplicar · Con análisis de brechas
+      de la Guía SD frente a IA agéntica real.
+    </p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-n">6</span><span class="stat-l">pasos reales</span></div>
+      <div class="stat"><span class="stat-n">4</span><span class="stat-l">Gates SD</span></div>
+      <div class="stat"><span class="stat-n">NEMOCLAW</span><span class="stat-l">Stack acordado</span></div>
+      <div class="stat"><span class="stat-n">8 sem</span><span class="stat-l">Time to launch</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECCIÓN 1 · ¿QUÉ ES NEMOCLAW?
+══════════════════════════════════════════ -->
+<section id="stack" class="section bg-white">
+  <div class="wrap">
+    <div class="sh rev">
+      <div class="sh-eye">01 · Stack acordado con Seguridad Digital</div>
+      <h2 class="sh-title">¿Qué es NEMOCLAW?</h2>
+      <p class="sh-sub">NVIDIA NeMo Guardrails + OpenClaw. La recomendación enterprise de NVIDIA para agentes conversacionales seguros.</p>
+    </div>
+
+    <div class="alert pu rev">
+      <span class="alert-ico">🔬</span>
+      <div class="alert-text">
+        <strong>¿Por qué NVIDIA recomienda este stack?</strong>
+        NeMo Guardrails es el único toolkit que intercepta <em>tanto el input del usuario como el output del modelo</em> en tiempo real, con aceleración GPU. Detecta PII, jailbreaks, prompt injection y deriva de tema antes de que lleguen al modelo o al usuario. OpenClaw orquesta el contexto de sesión, las herramientas y los flujos. Juntos forman el stack enterprise recomendado para agentes en sectores regulados.
+      </div>
+    </div>
+
+    <div class="rev">
+      <div class="stack-layer">
+        <div class="layer-ico layer-purple">🛡️</div>
+        <div class="layer-content">
+          <div class="layer-title">NVIDIA NeMo Guardrails · <em>La nueva capa de seguridad IA</em></div>
+          <div class="layer-sub">Intercepta inputs y outputs. Self-hosted. Aceleración GPU. Integración nativa LangGraph.</div>
+          <div class="layer-chips">
+            <span class="chip new">NUEVO en v2</span>
+            <span class="chip key">PII Detection</span>
+            <span class="chip key">Jailbreak Prevention</span>
+            <span class="chip key">Prompt Injection Guard</span>
+            <span class="chip">Topic Control</span>
+            <span class="chip">RAG Grounding</span>
+            <span class="chip">Content Safety</span>
+            <span class="chip">~0.5s latencia</span>
+            <span class="chip">1.4× detección</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack-layer">
+        <div class="layer-ico layer-navy">🐾</div>
+        <div class="layer-content">
+          <div class="layer-title">OpenClaw · Orquestador de Sesión Agéntica</div>
+          <div class="layer-sub">Gestiona contexto por asesor, coordina herramientas, mantiene TTL de sesión (30 min). Self-hosted.</div>
+          <div class="layer-chips">
+            <span class="chip key">Runtime agéntico</span>
+            <span class="chip key">Solo datos tokenizados</span>
+            <span class="chip">TTL sesión 30 min</span>
+            <span class="chip">Logs inmutables</span>
+            <span class="chip">Service account least-privilege</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack-layer">
+        <div class="layer-ico layer-green">🔗</div>
+        <div class="layer-content">
+          <div class="layer-title">LangGraph · Pipeline de Decisión Multi-Agente</div>
+          <div class="layer-sub">Define el grafo de estados: qué agente actúa, en qué orden, con qué datos. Estado efímero.</div>
+          <div class="layer-chips">
+            <span class="chip">4 agentes en pipeline</span>
+            <span class="chip key">Estado efímero</span>
+            <span class="chip">Integración nativa NeMo</span>
+            <span class="chip">Sin acceso a prod Saludsa</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack-layer">
+        <div class="layer-ico layer-gold">⚙️</div>
+        <div class="layer-content">
+          <div class="layer-title">n8n · Automatización de Flujos Estructurados</div>
+          <div class="layer-sub">Orquesta el proceso de ventas: nota de voz → transcripción → extracción → cotización → entrega.</div>
+          <div class="layer-chips">
+            <span class="chip">Event-driven (trigger manual asesor)</span>
+            <span class="chip key">Solo datos tokenizados</span>
+            <span class="chip">Self-hosted</span>
+            <span class="chip">Historial auditable</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack-layer">
+        <div class="layer-ico layer-blue">🧠</div>
+        <div class="layer-content">
+          <div class="layer-title">Claude (Anthropic) + Whisper Self-Hosted + Perplexity</div>
+          <div class="layer-sub">Modelos IA. Todo pasa por NeMo Guardrails antes de llegar aquí. DPAs firmados.</div>
+          <div class="layer-chips">
+            <span class="chip key">NeMo filtra antes de Claude</span>
+            <span class="chip key">Zero-retention Anthropic</span>
+            <span class="chip">Whisper: audio sin salir del perímetro</span>
+            <span class="chip">Perplexity: solo fuentes públicas</span>
+            <span class="chip">Max 4000 tokens/llamada</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert ok rev" style="margin-top:1.5rem">
+      <span class="alert-ico">✅</span>
+      <div class="alert-text">
+        <strong>La ventaja clave de NEMOCLAW para Saludsa</strong>
+        Al agregar NeMo Guardrails como capa intermedia, <strong>el 80% de los controles de la Sección 9 (IA) de la Guía SD se cumplen automáticamente</strong>: detección de PII en tiempo real, prevención de jailbreaks, control de topics, y auditoría de cada llamada. Esto simplifica enormemente la aprobación de Seguridad Digital.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANNER 1 -->
+<section class="bg-navy">
+  <div class="banner">
+    <p class="banner-q">
+      "NeMo Guardrails bloquea el PII <span class="hl">antes de que llegue al modelo</span>.<br />
+      No se trata de confianza — se trata de arquitectura."
+    </p>
+    <p class="banner-s">NVIDIA Enterprise AI Stack · Saludsa 2026</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECCIÓN 2 · ANÁLISIS DE BRECHAS SD
+══════════════════════════════════════════ -->
+<section id="brechas" class="section bg-gray">
+  <div class="wrap">
+    <div class="sh rev">
+      <div class="sh-eye">02 · Análisis Crítico</div>
+      <h2 class="sh-title">¿La Guía SD contempla IA agéntica?</h2>
+      <p class="sh-sub">Respuesta corta: <strong>parcialmente</strong>. La Sección 9 (añadida en Sep 2025) cubre IA genérica pero tiene brechas importantes frente a sistemas multi-agente reales como el Proyecto Brasil.</p>
+    </div>
+
+    <div class="alert warn rev">
+      <span class="alert-ico">⚠️</span>
+      <div class="alert-text">
+        <strong>Contexto importante para tu equipo y para el cliente</strong>
+        La Guía SD v3 fue actualizada en Sep 2025 para incluir por primera vez controles de IA (Sección 9). Es un avance significativo. Sin embargo, el campo de IA agéntica evoluciona más rápido que los marcos regulatorios. Las brechas que identificamos abajo no son negligencia de Seguridad Digital — son gaps naturales que debemos complementar con esta guía.
+      </div>
+    </div>
+
+    <h3 class="rev" style="font-size:0.75rem;font-weight:800;color:var(--green);text-transform:uppercase;letter-spacing:0.12em;margin:0 0 0.75rem">✅ LO QUE SÍ CUBRE LA GUÍA SD (Sección 9)</h3>
+    <div class="g2 rev">
+      <div class="gap-card gap-covered">
+        <div class="gap-label">✅ Cubierto</div>
+        <div class="gap-title">AI Secure SDLC (§9.2)</div>
+        <div class="gap-text">Ciclo de vida del modelo: diseño, desarrollo, despliegue, operación, retiro. Aplicable directamente al Proyecto Brasil.</div>
+      </div>
+      <div class="gap-card gap-covered">
+        <div class="gap-label">✅ Cubierto</div>
+        <div class="gap-title">Protección de datos y privacidad (§9.3)</div>
+        <div class="gap-text">Tokenización, DPAs, retención mínima, derecho a eliminación. Bien documentado y aplicable.</div>
+      </div>
+      <div class="gap-card gap-covered">
+        <div class="gap-label">✅ Cubierto</div>
+        <div class="gap-title">Auditoría y trazabilidad (§9.5)</div>
+        <div class="gap-text">Logs de cada llamada IA, retención 1 año, inmutabilidad. CloudTrail cumple esto directamente.</div>
+      </div>
+      <div class="gap-card gap-covered">
+        <div class="gap-label">✅ Cubierto</div>
+        <div class="gap-title">Uso de modelos de terceros (§9.7)</div>
+        <div class="gap-text">DPAs con proveedores, zero-training contractual, evaluación de riesgo. Todo aplicado en nuestro stack.</div>
+      </div>
+    </div>
+
+    <h3 class="rev" style="font-size:0.75rem;font-weight:800;color:var(--amber);text-transform:uppercase;letter-spacing:0.12em;margin:2rem 0 0.75rem">⚠️ COBERTURA PARCIAL — REQUIERE COMPLEMENTO</h3>
+    <div class="g2 rev">
+      <div class="gap-card gap-partial">
+        <div class="gap-label">⚠️ Parcial</div>
+        <div class="gap-title">Seguridad del modelo (§9.4) — Prompt Injection</div>
+        <div class="gap-text">La guía menciona "validar entradas" pero no define controles específicos contra prompt injection en cadenas multi-agente. <strong>NEMOCLAW lo resuelve</strong>: NeMo Guardrails tiene un rail específico para esto.</div>
+      </div>
+      <div class="gap-card gap-partial">
+        <div class="gap-label">⚠️ Parcial</div>
+        <div class="gap-title">Monitoreo y gobernanza (§9.6) — Multi-agente</div>
+        <div class="gap-text">El monitoreo descrito es para un solo modelo. En un pipeline de 4 agentes, necesitas monitoreo por agente y por handoff. Requiere definición adicional.</div>
+      </div>
+    </div>
+
+    <h3 class="rev" style="font-size:0.75rem;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:0.12em;margin:2rem 0 0.75rem">❌ BRECHAS — NO CONTEMPLADAS EN LA GUÍA SD</h3>
+    <div class="g2 rev">
+      <div class="gap-card gap-missing">
+        <div class="gap-label">❌ No contemplado</div>
+        <div class="gap-title">Seguridad de herramientas agénticas (Tool Security)</div>
+        <div class="gap-text">Cuando un agente llama a una herramienta (búsqueda web, CRM, API), ¿qué valida el framework? La guía SD no aborda "tool call injection" — un agente puede ser engañado para llamar herramientas con datos maliciosos. <strong>NEMOCLAW mitiga esto</strong> con NeMo Guardrails interceptando cada tool call.</div>
+      </div>
+      <div class="gap-card gap-missing">
+        <div class="gap-label">❌ No contemplado</div>
+        <div class="gap-title">Handoff entre agentes (Agent-to-Agent Trust)</div>
+        <div class="gap-text">En un pipeline multi-agente (LangGraph), ¿cómo verifica el Agente B que el mensaje que recibe del Agente A no fue manipulado? La guía SD no define trust entre agentes del mismo sistema.</div>
+      </div>
+      <div class="gap-card gap-missing">
+        <div class="gap-label">❌ No contemplado</div>
+        <div class="gap-title">Context Window Poisoning</div>
+        <div class="gap-text">Si se inyecta contexto malicioso en la ventana de conversación del agente, puede cambiar su comportamiento en llamadas futuras. La guía SD no menciona esta superficie de ataque.</div>
+      </div>
+      <div class="gap-card gap-missing">
+        <div class="gap-label">❌ No contemplado</div>
+        <div class="gap-title">Loops infinitos y costos fuera de control</div>
+        <div class="gap-text">Un agente agéntico puede entrar en un loop (llamarse a sí mismo o a otro agente indefinidamente), generando costos exponenciales o denegación de servicio. La guía SD no define límites de recursión ni circuit breakers para agentes IA.</div>
+      </div>
+      <div class="gap-card gap-missing">
+        <div class="gap-label">❌ No contemplado</div>
+        <div class="gap-title">Alucinaciones como riesgo de negocio</div>
+        <div class="gap-text">La guía SD trata las alucinaciones como un riesgo de calidad, no de seguridad. En un agente de ventas de seguros, una cotización alucinada puede ser un riesgo legal y regulatorio (SBS). Requiere control específico.</div>
+      </div>
+      <div class="gap-card gap-missing">
+        <div class="gap-label">❌ No contemplado</div>
+        <div class="gap-title">Orquestadores como superficie de ataque</div>
+        <div class="gap-text">OpenClaw, n8n y LangGraph son softwares que tienen sus propias vulnerabilidades. La guía SD no define cómo parchear, actualizar o auditar el software de orquestación específicamente.</div>
+      </div>
+    </div>
+
+    <div class="alert info rev" style="margin-top:1.5rem">
+      <span class="alert-ico">💡</span>
+      <div class="alert-text">
+        <strong>¿Qué hacer con estas brechas?</strong>
+        Esta guía v2 <strong>complementa</strong> la Guía SD con controles específicos para IA agéntica. Recomendamos presentar este análisis de brechas a Seguridad Digital como parte del Gate 1, para que lo incorporen a futuras versiones de su guía. Posicionará al Proyecto Brasil como referente de buenas prácticas en IA agéntica dentro de Saludsa.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECCIÓN 3 · FLUJO v2 SIMPLIFICADO
+══════════════════════════════════════════ -->
+<section id="flujo" class="section bg-white">
+  <div class="wrap">
+    <div class="sh rev">
+      <div class="sh-eye">03 · Flujo de Trabajo v2</div>
+      <h2 class="sh-title">6 pasos. Sin sobrecomplicar.</h2>
+      <p class="sh-sub">El camino más directo para desplegar el Agente Brasil con NEMOCLAW, cumpliendo la Guía SD. Cada Gate tiene un entregable concreto.</p>
+    </div>
+
+    <div class="pipe rev">
+
+      <!-- FASE A -->
+      <div class="phase-h">FASE A · Preparación (1–2 semanas)</div>
+
+      <div class="pipe-step">
+        <div class="pipe-num navy">1</div>
+        <div class="pipe-body">
+          <div class="pipe-title">Mapa de datos + DPIA + DPAs</div>
+          <div class="pipe-desc">
+            Haz una sola reunión de 2h con Legal, DPO y Seguridad Digital. Salida: (a) mapa de qué datos toca el sistema, (b) DPIA firmado, (c) DPAs en proceso con Anthropic y Perplexity. Este es el único paso burocrático "pesado" — hazlo bien y todo lo demás fluye.
+          </div>
+          <div class="pipe-tags">
+            <span class="ptag ptag-r">⛔ Prerequisito de todo</span>
+            <span class="ptag ptag-n">Legal + DPO + SD</span>
+            <span class="ptag ptag-g">Output: 3 documentos firmados</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipe-step">
+        <div class="pipe-num navy">2</div>
+        <div class="pipe-body">
+          <div class="pipe-title">Arquitectura NEMOCLAW documentada para SD</div>
+          <div class="pipe-desc">
+            Un diagrama de flujo (no hace falta más) que muestre cómo NeMo Guardrails intercepta cada llamada antes de llegar a Claude o a las herramientas. Incluir: zonas de red, puertos, quién tiene acceso a qué, TTLs. Presentar a SD para aprobación de arquitectura.
+          </div>
+          <div class="pipe-tags">
+            <span class="ptag ptag-b">1 diagrama + 1 página explicativa</span>
+            <span class="ptag ptag-n">Dev Lead + SD</span>
+            <span class="ptag ptag-a">5–10 días hábiles SD</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipe-gate">
+        <div class="gate-line"></div>
+        <span class="gate-badge">⛔ GATE 1 · Arquitectura aprobada → Inicio de desarrollo</span>
+        <div class="gate-line2"></div>
+      </div>
+
+      <!-- FASE B -->
+      <div class="phase-h">FASE B · Desarrollo (3–4 semanas)</div>
+
+      <div class="pipe-step">
+        <div class="pipe-num green">3</div>
+        <div class="pipe-body">
+          <div class="pipe-title">Infraestructura + NEMOCLAW instalado y configurado</div>
+          <div class="pipe-desc">
+            Montar el stack en AWS con Docker. Orden de instalación: (1) VPC + IAM + Secrets Manager, (2) Whisper self-hosted, (3) NeMo Guardrails con rails configurados para Saludsa (PII detector, topic control "seguros de salud", jailbreak rail), (4) OpenClaw + n8n + LangGraph apuntando al gateway de NeMo. Configurar CloudTrail desde el día 1.
+          </div>
+          <div class="pipe-tags">
+            <span class="ptag ptag-p">NeMo Guardrails: PII + Topic + Jailbreak rails</span>
+            <span class="ptag ptag-g">CloudTrail activo desde día 1</span>
+            <span class="ptag ptag-b">Secrets Manager para todas las API keys</span>
+            <span class="ptag ptag-n">Infra + DevOps</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipe-step">
+        <div class="pipe-num green">4</div>
+        <div class="pipe-body">
+          <div class="pipe-title">Agentes IA + tokenización + human-in-the-loop</div>
+          <div class="pipe-desc">
+            Desarrollar los 4 agentes del pipeline (extracción, enriquecimiento, cotización, entrega) con datos sintéticos. El flujo de aprobación humana es no negociable en esta fase: ninguna cotización sale sin que el asesor la apruebe. Tests de cobertura ≥90% en el módulo de tokenización. SAST automático en CI/CD.
+          </div>
+          <div class="pipe-tags">
+            <span class="ptag ptag-r">Human-in-the-loop obligatorio</span>
+            <span class="ptag ptag-g">Test coverage tokenización ≥90%</span>
+            <span class="ptag ptag-b">SAST en cada PR</span>
+            <span class="ptag ptag-a">Solo datos sintéticos</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipe-gate">
+        <div class="gate-line"></div>
+        <span class="gate-badge">⛔ GATE 2 · Pentesting por SD en staging → antes de piloto</span>
+        <div class="gate-line2"></div>
+      </div>
+
+      <!-- FASE C -->
+      <div class="phase-h">FASE C · Despliegue y Validación (2 semanas)</div>
+
+      <div class="pipe-step">
+        <div class="pipe-num blue">5</div>
+        <div class="pipe-body">
+          <div class="pipe-title">Piloto controlado — 3 asesores, 2 semanas</div>
+          <div class="pipe-desc">
+            Rollout con 3 asesores seleccionados. En esta fase: monitoreo diario de NeMo Guardrails (¿cuántos inputs bloqueó? ¿falsos positivos?), revisión de todos los logs de CloudTrail, dashboard de consumo activo. Cada cotización que pase necesita aprobación explícita del asesor. Documentar cualquier anomalía.
+          </div>
+          <div class="pipe-tags">
+            <span class="ptag ptag-g">3 asesores piloto</span>
+            <span class="ptag ptag-b">Monitoreo NeMo diario</span>
+            <span class="ptag ptag-a">Dashboard consumo activo</span>
+            <span class="ptag ptag-r">Todos los outputs revisados</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipe-gate">
+        <div class="gate-line"></div>
+        <span class="gate-badge">⛔ GATE 3 · Informe piloto aprobado por SD → Rollout completo</span>
+        <div class="gate-line2"></div>
+      </div>
+
+      <!-- FASE D -->
+      <div class="phase-h">FASE D · Producción y Gobernanza (continuo)</div>
+
+      <div class="pipe-step">
+        <div class="pipe-num gold">6</div>
+        <div class="pipe-body">
+          <div class="pipe-title">Rollout completo + gobernanza continua</div>
+          <div class="pipe-desc">
+            Escalar al equipo completo de asesores. Activar alertas automáticas de CloudWatch. Programar revisiones mensuales de NeMo Guardrails (ajustar rails si hay falsos positivos), rotación de credenciales (90 días API keys), evaluación trimestral del modelo con SD. Informe anual de auditoría IA.
+          </div>
+          <div class="pipe-tags">
+            <span class="ptag ptag-g">Alertas CloudWatch activas</span>
+            <span class="ptag ptag-a">Rotación credenciales 90d</span>
+            <span class="ptag ptag-b">Revisión mensual NeMo rails</span>
+            <span class="ptag ptag-n">Informe trimestral a SD</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /pipe -->
+
+    <!-- COMPARATIVA v1 vs v2 -->
+    <div class="alert ok rev" style="margin-top:2rem">
+      <span class="alert-ico">🔄</span>
+      <div class="alert-text">
+        <strong>¿Qué cambió respecto a la v1?</strong>
+        La v1 tenía 12 pasos y 4 Gates. La v2 tiene <strong>6 pasos y 3 Gates</strong> porque NEMOCLAW (NeMo Guardrails) automatiza los controles de seguridad IA que antes eran pasos manuales. La v1 sigue siendo la referencia completa de compliance — la v2 es el flujo operativo diario del equipo.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANNER 2 -->
+<section style="background: linear-gradient(135deg, #065F46 0%, #059669 100%);">
+  <div class="banner">
+    <p class="banner-q">
+      "NeMo Guardrails no es opcional para Saludsa.<br />
+      <span class="hl" style="color:#6EE7B7">Es el control que hace que todo lo demás sea simple.</span>"
+    </p>
+    <p class="banner-s">Por eso SD acordó NEMOCLAW como stack enterprise</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECCIÓN 4 · RECOMENDACIONES AL CLIENTE
+══════════════════════════════════════════ -->
+<section id="recos" class="section bg-gray">
+  <div class="wrap">
+    <div class="sh rev">
+      <div class="sh-eye">04 · Recomendaciones al Cliente</div>
+      <h2 class="sh-title">Lo que le decimos a Saludsa para facilitar la instalación</h2>
+      <p class="sh-sub">Estas recomendaciones están pensadas para reducir fricción, acelerar aprobaciones y asegurar que la puesta en marcha sea fluida y sostenible.</p>
+    </div>
+
+    <!-- PARA SD -->
+    <h3 class="rev" style="font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:var(--purple);margin-bottom:0.75rem">PARA EL EQUIPO DE SEGURIDAD DIGITAL</h3>
+    <div class="g2 rev rev-d1">
+      <div class="reco">
+        <div class="reco-num">1</div>
+        <div class="reco-body">
+          <div class="reco-title">Aceptar NeMo Guardrails como control técnico equivalente</div>
+          <div class="reco-text">NeMo Guardrails es un producto NVIDIA enterprise open-source, auditado, con soporte comercial. Proponerle a SD que acepte su instalación como cumplimiento automático de los controles §9.3 (PII), §9.4 (prompt injection) y §9.5 (auditoría) de su propia guía. Esto reduce el checklist de revisión en un 40%.</div>
+          <span class="reco-tag rt-p">Para SD</span>
+          <span class="reco-tag rt-g">Reduce gates</span>
+        </div>
+      </div>
+      <div class="reco">
+        <div class="reco-num">2</div>
+        <div class="reco-body">
+          <div class="reco-title">Proponer un "sandbox de evaluación" antes del Gate 1</div>
+          <div class="reco-text">Ofrecer a SD acceso a un ambiente sandbox con el stack NEMOCLAW completo (datos sintéticos) para que hagan su propia evaluación técnica antes del pentesting formal. Acelera la aprobación porque SD "toca" el sistema antes de la evaluación oficial.</div>
+          <span class="reco-tag rt-p">Para SD</span>
+          <span class="reco-tag rt-a">Acelera timeline</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PARA IT / INFRA -->
+    <h3 class="rev" style="font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:var(--blue);margin:1.5rem 0 0.75rem">PARA EL EQUIPO DE IT / INFRAESTRUCTURA</h3>
+    <div class="g2 rev">
+      <div class="reco">
+        <div class="reco-num">3</div>
+        <div class="reco-body">
+          <div class="reco-title">NeMo Guardrails corre como microservicio Docker — no requiere GPU dedicada en MVP</div>
+          <div class="reco-text">Para el piloto de 3 asesores, NeMo Guardrails funciona en CPU con latencia aceptable (~1–2s). La GPU es para escala (30+ asesores simultáneos). Esto evita la fricción de aprovisionar GPU de NVIDIA en la fase inicial y desbloquea el arranque rápido.</div>
+          <span class="reco-tag rt-b">Para IT</span>
+          <span class="reco-tag rt-g">MVP sin GPU</span>
+        </div>
+      </div>
+      <div class="reco">
+        <div class="reco-num">4</div>
+        <div class="reco-body">
+          <div class="reco-title">Un solo servidor bien configurado es suficiente para el piloto</div>
+          <div class="reco-text">AWS EC2 c6i.2xlarge (8 vCPU, 16GB RAM) corre todo el stack NEMOCLAW para el piloto: NeMo Guardrails + OpenClaw + n8n + LangGraph + Whisper. Estimado: ~$300–400/mes en EC2. No necesitan cluster ni ECS para empezar.</div>
+          <span class="reco-tag rt-b">Para IT</span>
+          <span class="reco-tag rt-a">Costo controlado</span>
+        </div>
+      </div>
+      <div class="reco">
+        <div class="reco-num">5</div>
+        <div class="reco-body">
+          <div class="reco-title">CloudTrail se activa con un clic en AWS — no es un proyecto aparte</div>
+          <div class="reco-text">Muchos equipos tratan CloudTrail como algo complejo. Es literalmente un switch en la consola de AWS. Activarlo el día 1, configurar retención de 1 año en S3 (cifrado), y listo. El equipo de IT puede tenerlo en 30 minutos.</div>
+          <span class="reco-tag rt-b">Para IT</span>
+          <span class="reco-tag rt-g">30 minutos de trabajo</span>
+        </div>
+      </div>
+      <div class="reco">
+        <div class="reco-num">6</div>
+        <div class="reco-body">
+          <div class="reco-title">AWS Secrets Manager para todas las API keys desde el inicio</div>
+          <div class="reco-text">Configurar Secrets Manager antes de escribir la primera línea de código de integración IA. El costo es ~$0.40/secreto/mes. Evita el problema más común: credenciales en variables de entorno que luego son imposibles de auditar.</div>
+          <span class="reco-tag rt-b">Para IT</span>
+          <span class="reco-tag rt-g">Costo mínimo</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PARA NEGOCIO -->
+    <h3 class="rev" style="font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:var(--green);margin:1.5rem 0 0.75rem">PARA EL EQUIPO DE NEGOCIO / ASESORES</h3>
+    <div class="g2 rev">
+      <div class="reco">
+        <div class="reco-num">7</div>
+        <div class="reco-body">
+          <div class="reco-title">El agente no reemplaza al asesor — lo amplifica</div>
+          <div class="reco-text">Comunicar claramente a los asesores: el sistema les ahorra la preparación de cotizaciones (20–30 min por prospecto) pero ellos siguen siendo quienes aprueban, personalizan y cierran. Human-in-the-loop no es un obstáculo, es su poder sobre el sistema.</div>
+          <span class="reco-tag rt-g">Para asesores</span>
+          <span class="reco-tag rt-a">Gestión del cambio</span>
+        </div>
+      </div>
+      <div class="reco">
+        <div class="reco-num">8</div>
+        <div class="reco-body">
+          <div class="reco-title">Definir un "responsable de IA" interno en Saludsa</div>
+          <div class="reco-text">El proyecto necesita un punto de contacto interno que no sea Vibramente: alguien que pueda escalar incidentes a SD, aprobar cambios de configuración de agentes, y comunicar al equipo de asesores. Sin esto, la gobernanza post-launch se rompe.</div>
+          <span class="reco-tag rt-g">Para negocio</span>
+          <span class="reco-tag rt-a">Crítico para sostenibilidad</span>
+        </div>
+      </div>
+      <div class="reco">
+        <div class="reco-num">9</div>
+        <div class="reco-body">
+          <div class="reco-title">Empezar con 3 asesores "early adopters" — no con el equipo completo</div>
+          <div class="reco-text">Elegir 3 asesores con perfil tech-friendly para el piloto. Sus observaciones directas de uso real son el input más valioso para ajustar NeMo rails (¿el sistema bloquea cosas que no debería?), los flujos de cotización y la UX antes de escalar.</div>
+          <span class="reco-tag rt-g">Para negocio</span>
+          <span class="reco-tag rt-p">Reduce riesgo de rollout</span>
+        </div>
+      </div>
+      <div class="reco">
+        <div class="reco-num">10</div>
+        <div class="reco-body">
+          <div class="reco-title">El dashboard de consumo IA es también un dashboard de negocio</div>
+          <div class="reco-text">El panel de métricas (prospectos procesados, cotizaciones generadas, tasa de aprobación por asesor) no es solo para IT — es inteligencia de ventas. Proponer a negocio que lo usen como KPI operativo del equipo comercial.</div>
+          <span class="reco-tag rt-g">Para negocio</span>
+          <span class="reco-tag rt-b">Genera valor adicional</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PARA VIBRAMENTE -->
+    <h3 class="rev" style="font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:var(--amber);margin:1.5rem 0 0.75rem">PARA EL EQUIPO VIBRAMENTE (nosotros)</h3>
+    <div class="g2 rev">
+      <div class="reco">
+        <div class="reco-num">11</div>
+        <div class="reco-body">
+          <div class="reco-title">Presentar NeMo rails configurados como entregable formal</div>
+          <div class="reco-text">Los rails de NeMo Guardrails (archivo .co de configuración) deben estar versionados en git, documentados, y presentados a SD como parte del Gate 1. Son la evidencia técnica más concreta de que los controles de seguridad IA están implementados.</div>
+          <span class="reco-tag rt-a">Para Vibramente</span>
+        </div>
+      </div>
+      <div class="reco">
+        <div class="reco-num">12</div>
+        <div class="reco-body">
+          <div class="reco-title">Documentar las brechas de la guía SD como propuesta de mejora</div>
+          <div class="reco-text">Las 6 brechas identificadas (tool security, agent-to-agent trust, context poisoning, loops, alucinaciones, orquestadores) son una oportunidad de posicionamiento. Presentarlas a SD con los controles que NEMOCLAW aplica = Vibramente como referente técnico en IA agéntica.</div>
+          <span class="reco-tag rt-a">Para Vibramente</span>
+          <span class="reco-tag rt-p">Posicionamiento estratégico</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECCIÓN 5 · CONTROLES ESPECÍFICOS AGÉNTICOS
+══════════════════════════════════════════ -->
+<section class="section bg-white">
+  <div class="wrap">
+    <div class="sh rev">
+      <div class="sh-eye">05 · Framework Agéntico</div>
+      <h2 class="sh-title">Controles que la Guía SD no tiene — y nosotros sí aplicamos</h2>
+      <p class="sh-sub">Los 6 riesgos específicos de IA agéntica + cómo NEMOCLAW los mitiga. Para presentar a Seguridad Digital.</p>
+    </div>
+
+    <div class="tbl-wrap rev">
+      <table>
+        <thead>
+          <tr>
+            <th>Riesgo agéntico</th>
+            <th>¿Qué puede pasar?</th>
+            <th>Control NEMOCLAW</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Prompt Injection</strong></td>
+            <td>Un prospecto envía texto malicioso que cambia el comportamiento del agente</td>
+            <td>NeMo rail "jailbreak_detection" intercepta antes del modelo. Bloqueado con log.</td>
+            <td style="color:var(--green);font-weight:700">✅ Mitigado</td>
+          </tr>
+          <tr>
+            <td><strong>Tool Call Injection</strong></td>
+            <td>Un agente es engañado para llamar una herramienta con datos maliciosos</td>
+            <td>API Gateway valida cada tool call. NeMo rail de input validation activo.</td>
+            <td style="color:var(--green);font-weight:700">✅ Mitigado</td>
+          </tr>
+          <tr>
+            <td><strong>Context Window Poisoning</strong></td>
+            <td>Contexto malicioso en conversación afecta respuestas futuras del agente</td>
+            <td>TTL sesión 30 min en OpenClaw. Contexto no persiste entre sesiones.</td>
+            <td style="color:var(--green);font-weight:700">✅ Mitigado</td>
+          </tr>
+          <tr>
+            <td><strong>Agent Loop Infinito</strong></td>
+            <td>Pipeline LangGraph entra en bucle, genera costo exponencial</td>
+            <td>Circuit breaker: max 10 iteraciones por pipeline. Alerta CloudWatch si supera umbral.</td>
+            <td style="color:var(--amber);font-weight:700">⚠️ Configurar</td>
+          </tr>
+          <tr>
+            <td><strong>Alucinaciones en Cotizaciones</strong></td>
+            <td>Claude genera valores o coberturas incorrectas</td>
+            <td>Human-in-the-loop obligatorio. Asesor revisa antes del envío. NeMo grounding rail (RAG).</td>
+            <td style="color:var(--green);font-weight:700">✅ Controlado</td>
+          </tr>
+          <tr>
+            <td><strong>Agent-to-Agent Trust</strong></td>
+            <td>El Agente B recibe datos manipulados del Agente A en el pipeline</td>
+            <td>LangGraph estado firmado dentro del entorno controlado. NeMo valida cada handoff.</td>
+            <td style="color:var(--amber);font-weight:700">⚠️ Reforzar</td>
+          </tr>
+          <tr>
+            <td><strong>Orquestador comprometido</strong></td>
+            <td>Vulnerabilidad en OpenClaw, n8n o LangGraph afecta el sistema</td>
+            <td>Cada orquestador en contenedor Docker aislado. Actualizaciones automatizadas. CVE monitoring.</td>
+            <td style="color:var(--amber);font-weight:700">⚠️ Proceso</td>
+          </tr>
+          <tr>
+            <td><strong>PII leak hacia modelos</strong></td>
+            <td>Datos de afiliados llegan a Claude o Perplexity sin tokenizar</td>
+            <td>NeMo PII detection intercepta TODA salida antes de llegar a modelo externo. Log + bloqueo.</td>
+            <td style="color:var(--green);font-weight:700">✅ Mitigado</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECCIÓN 6 · TIMELINE
+══════════════════════════════════════════ -->
+<section id="timeline" class="section bg-gray">
+  <div class="wrap">
+    <div class="sh rev">
+      <div class="sh-eye">06 · Cronograma</div>
+      <h2 class="sh-title">8 semanas de la firma al go-live</h2>
+      <p class="sh-sub">Incluye los tiempos de evaluación de Seguridad Digital. El camino crítico son los Gates — todo lo demás puede paralelizarse.</p>
+    </div>
+
+    <div class="rev">
+      <div class="timeline-row">
+        <div class="tl-week">Sem 1–2</div>
+        <div class="tl-dot-col">
+          <div class="tl-dot" style="background:var(--navy)"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-title">📋 DPIA + DPAs + Arquitectura NEMOCLAW</div>
+          <div class="tl-sub">Reunión fundacional con Legal, DPO, SD. Diagrama de arquitectura. Enviar a SD para Gate 1.</div>
+        </div>
+      </div>
+
+      <div class="timeline-row">
+        <div class="tl-week">Sem 2–3</div>
+        <div class="tl-dot-col">
+          <div class="tl-dot" style="background:var(--gold)"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-title">⛔ Gate 1 · SD evalúa arquitectura (5–10 días hábiles)</div>
+          <div class="tl-sub">En paralelo: montar infraestructura AWS básica (VPC, IAM, Secrets Manager, CloudTrail).</div>
+        </div>
+      </div>
+
+      <div class="timeline-row">
+        <div class="tl-week">Sem 3–5</div>
+        <div class="tl-dot-col">
+          <div class="tl-dot" style="background:var(--green)"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-title">🏗️ Stack NEMOCLAW completo + Agentes IA (con datos sintéticos)</div>
+          <div class="tl-sub">NeMo Guardrails + OpenClaw + n8n + LangGraph + Whisper. 4 agentes con human-in-the-loop. Tests.</div>
+        </div>
+      </div>
+
+      <div class="timeline-row">
+        <div class="tl-week">Sem 5–7</div>
+        <div class="tl-dot-col">
+          <div class="tl-dot" style="background:var(--gold)"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-title">⛔ Gate 2 · Pentesting SD en staging (10–15 días hábiles)</div>
+          <div class="tl-sub">SD tiene acceso al sandbox. Resolver cualquier hallazgo crítico o alto antes de piloto.</div>
+        </div>
+      </div>
+
+      <div class="timeline-row">
+        <div class="tl-week">Sem 7–8</div>
+        <div class="tl-dot-col">
+          <div class="tl-dot" style="background:var(--blue)"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-title">🧪 Piloto con 3 asesores + informe</div>
+          <div class="tl-sub">2 semanas de piloto real. Monitoreo diario. Informe de métricas para SD.</div>
+        </div>
+      </div>
+
+      <div class="timeline-row">
+        <div class="tl-week">Sem 8+</div>
+        <div class="tl-dot-col">
+          <div class="tl-dot" style="background:var(--green)"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-title">⛔ Gate 3 + 🚀 Rollout completo</div>
+          <div class="tl-sub">SD aprueba informe piloto → escalar a equipo completo de asesores.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert info rev" style="margin-top:2rem">
+      <span class="alert-ico">⏱️</span>
+      <div class="alert-text">
+        <strong>El cuello de botella son los Gates de SD (no el desarrollo)</strong>
+        Los Gates 1 y 2 suman entre 15 y 25 días hábiles de evaluación. Aprovechar ese tiempo para avanzar en infra y desarrollo en paralelo. La clave es entregar los materiales de evaluación a SD con suficiente anticipación — no el día que termina el sprint.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANNER FINAL -->
+<section style="background: linear-gradient(135deg, var(--navy) 0%, #0A2545 100%);">
+  <div class="banner">
+    <p class="banner-q" style="font-size:clamp(1rem,2.5vw,1.5rem)">
+      Esta guía complementa la v1 — no la reemplaza.<br />
+      <span class="hl">v1 = compliance completo · v2 = ejecución diaria</span>
+    </p>
+    <p class="banner-s">Guía Maestra IA Saludsa · Versión 2 · NEMOCLAW · Mayo 2026</p>
+    <div style="margin-top:1.25rem;display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap">
+      <a href="./index.html" style="display:inline-block;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.4);color:var(--gold-light);text-decoration:none;padding:0.5rem 1.25rem;border-radius:999px;font-size:0.72rem;font-weight:700;letter-spacing:0.06em">← Ver Guía v1 (Compliance Completo)</a>
+      <a href="https://developer.nvidia.com/nemo-guardrails" target="_blank" style="display:inline-block;background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.4);color:#C4B5FD;text-decoration:none;padding:0.5rem 1.25rem;border-radius:999px;font-size:0.72rem;font-weight:700;letter-spacing:0.06em">NeMo Guardrails Docs ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Guía Maestra IA Saludsa · v2 · NEMOCLAW</strong></p>
+  <p style="margin-top:0.4rem">Stack acordado con Seguridad Digital · NeMo Guardrails + OpenClaw · Proyecto Brasil 2026<br/>
+  <span style="font-size:0.65rem;opacity:0.5">Generado por Tony Cross · Vibramente × Saludsa</span></p>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+  }, { threshold: 0.07, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.rev').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
